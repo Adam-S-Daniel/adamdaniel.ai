@@ -34,4 +34,4 @@ permissions:
 
 jobs:
   e2e:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/e2e-required-stub.yml@v0.1.195
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/e2e-required-stub.yml@2d7570c42b539641c5341e1376e9b6b2b478c47f
