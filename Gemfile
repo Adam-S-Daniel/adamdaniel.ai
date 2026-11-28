@@ -11,5 +11,5 @@ group :jekyll_plugins do
   # render hook + the admin/ UI as of v0.1.4). Kept in lockstep with
   # platform.lock; platform-bump.yml bumps the tag (Dependabot is set to
   # ignore this gem — see .github/dependabot.yml, cms-platform#242).
-  gem "cms-platform-theme", git: "https://github.com/Adam-S-Daniel/cms-platform", glob: "theme/*.gemspec", tag: "v0.1.193"
+  gem "cms-platform-theme", git: "https://github.com/Adam-S-Daniel/cms-platform", glob: "theme/*.gemspec", ref: "98a955238c78303d9f859a6027a29c5435c938a1"
 end
