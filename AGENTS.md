@@ -186,7 +186,7 @@ Real-user monitoring is via Amazon CloudWatch RUM, deployed as a sibling CloudFo
 
 ## Code quality
 
-**There is no lint toolchain in this repo, by decision.** The root `package.json` (eslint, prettier, stylelint, markdownlint-cli2, and a second `@playwright/test` beside the harness's), its lockfile and the matching configs were removed: every reusable's `npm ci` runs in the platform's `.cms-platform/e2e` against *its* lockfile, so nothing in CI ever installed the root one — its Dependabot security jobs could not resolve (the last case is recorded in `docs/WORKFLOWS.md`) and root `npx playwright` resolved a different `@playwright/test` than the harness config it was handed. Don't re-add one; the platform's **code-quality** skill is the reference if a lint is ever wanted here again.
+**There is no lint toolchain in this repo, by decision.** It has no root `package.json` (eslint, prettier, stylelint, markdownlint-cli2, a second `@playwright/test` beside the harness's), no lockfile and no matching configs. Every reusable's `npm ci` runs in the platform's `.cms-platform/e2e` against *its* lockfile, so nothing in CI would install a root one: its Dependabot security jobs could not resolve (`docs/WORKFLOWS.md` records the case), and root `npx playwright` would resolve a different `@playwright/test` than the harness config it is handed. Don't re-add one; the platform's **code-quality** skill is the reference if a lint is ever wanted here again.
 
 **Line width — 100 columns, house-wide.** The formatters that reflow code are all platform-side now — Prettier (`printWidth: 100`), Ruff (`line-length = 100`), RuboCop (`Layout/LineLength: Max: 100`) — and `.editorconfig` here carries `max_line_length = 100` as the editor hint. **Markdown and YAML opt out** (prose, long URLs/tables and workflow `${{ }}` expressions run longer by nature). When adding a new code language, set its formatter's width to 100 too.
 
@@ -260,7 +260,7 @@ hook is a deliberate no-op.
 
 → read `docs/SKILLS.md` before adding a skill pointer or regenerating the lock;
 it maps every "see also the **X** skill" pointer here to the bundle that ships it
-(including `workflow-path-audit`, which ships in the `adam` bundle).
+(including `workflow-path-audit`, which ships in the `adam-coding-anywhere` bundle).
 
 ## A green `e2e / e2e` is not proof the real e2e lane ran
 
