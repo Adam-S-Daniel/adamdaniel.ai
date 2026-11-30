@@ -212,7 +212,8 @@ entrypoint does not run it a second time. A pull request that changes CMS
 content only skips the matrix (a post cannot change the verifier) and still
 runs the verifier. Each matrix child uses `--artifacts-only`. Run a focused subset locally with
 `bundle exec ruby scripts/test-verify-build-artifacts.rb [name-substring]` (no
-network). The header of the verifier lists the theme-gem couplings a platform
+network; cases run one per CPU in parallel, `VERIFY_MATRIX_JOBS=1` runs them one
+at a time). The header of the verifier lists the theme-gem couplings a platform
 bump can trip.
 
 The tool layout also swaps the iframe for an "Open <title>" link under 700px (one
