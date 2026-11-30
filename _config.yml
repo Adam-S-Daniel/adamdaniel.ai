@@ -40,6 +40,16 @@ cms:
   # Inert while /admin is still served from the apex: the admin scripts act on
   # it only when the page's own origin equals it.
   admin_origin: https://admin.adamdaniel.ai
+  # Header links after the theme's Blog link (the theme header's seam,
+  # cms-platform v0.1.197). Keep the trailing slash: it is what marks the
+  # current section with aria-current on a page under the link. Block style,
+  # not a flow mapping: a curly brace anywhere in this file switches off the
+  # unresolved-Liquid check in scripts/verify-build-artifacts.rb for every page.
+  nav_links:
+    - label: Tools
+      url: /tools/
+    - label: About
+      url: /about/
 
 # Profiles this site cross-posts to (.github/workflows/cross-post.yml). The
 # cms-platform theme renders each as <link rel="me"> in <head> (v0.1.116), which

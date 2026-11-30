@@ -1,6 +1,6 @@
 ---
 name: embeddable-tool-pages
-description: Add a self-contained interactive tool to the site's Tools section, or embed one in a blog post. Use when asked to publish a self-contained interactive HTML app (an explorable, calculator or widget) as a Tools page, to embed one in a post, or to add a new top-level site section. Not for embedding third-party media such as a video. Covers the `tools` Jekyll collection, the static-asset + iframe embed pattern, the Decap CMS wiring (admin/collections.site.yml), the local nav override, and embedding the same tool in a post.
+description: Add a self-contained interactive tool to the site's Tools section, or embed one in a blog post. Use when asked to publish a self-contained interactive HTML app (an explorable, calculator or widget) as a Tools page, to embed one in a post, or to add a new top-level site section. Not for embedding third-party media such as a video. Covers the `tools` Jekyll collection, the static-asset + iframe embed pattern, the Decap CMS wiring (admin/collections.site.yml), the `cms.nav_links` nav entry, and embedding the same tool in a post.
 ---
 
 # Embeddable tool pages
@@ -25,13 +25,14 @@ below).
 | Collection | `_config.yml` → `collections.tools` (`output: true`, `permalink: /tools/:slug/`) + a `defaults` entry mapping `type: tools` → `layout: tool` | makes `_tools/*.md` render at `/tools/<slug>/` |
 | Layout | `_layouts/tool.html` (local; extends the gem's `default`) | renders title, description, the embed `<iframe>`, "Open full screen" + "Source" links, and the markdown body |
 | Index | `tools/index.html` (`permalink: /tools/`) | the card grid, modeled on `projects/index.html`; featured tools sort first |
-| Nav | `_includes/header.html` (local override of the gem header) | adds the **Tools** nav link. This is a full copy of the gem's `_includes/header.html` plus one line — re-sync it with the gem when bumping the platform |
+| Nav | `_config.yml` → `cms.nav_links` | the gem header renders Blog, then each `label`/`url` entry here; the **Tools** entry is `url: /tools/` (keep the trailing slash: it marks pages under it as current) |
 | CMS | `admin/collections.site.yml` | surfaces a **Tools** collection in the Decap admin. Spliced into the generated `admin/config.yml` at the `# __SITE_COLLECTIONS__` marker by the gem's `decap_config_hook.rb` |
 
-The local `_includes/header.html` and `_layouts/tool.html` **shadow** the
-gem-shipped versions (Jekyll prefers site files over theme-gem files). That's
-the sanctioned override seam (see the `theme:` note in `_config.yml`), but it
-does mean the header can drift from the gem — keep it minimal.
+The local `_layouts/tool.html` **shadows** the gem-shipped layouts (Jekyll
+prefers site files over theme-gem files). That's the sanctioned override seam
+(see the `theme:` note in `_config.yml`), but it can drift from the gem — keep
+it minimal. The header is the gem's own; a new top-level section gets its nav
+link from a `cms.nav_links` entry, not a header override.
 
 ## Add a new tool
 

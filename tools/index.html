@@ -11,6 +11,14 @@ permalink: /tools/
   </div>
 
   {% if site.tools.size > 0 %}
+  {%- comment -%}
+    Card titles are <h2>, the level under the page <h1> (heading order); the
+    theme styles only `.project-card h3`, so this gives the h2 the same look.
+  {%- endcomment %}
+  <style>
+    .project-card h2 { font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .project-card h2 a { color: var(--text-primary); border: none; }
+  </style>
   <div class="projects-grid">
     {% assign featured = site.tools | where: "featured", true %}
     {%- comment -%} Not featured = `featured: false` OR no `featured:` key at all, so a hand-authored tool is still listed. {%- endcomment -%}
@@ -22,7 +30,7 @@ permalink: /tools/
       <span class="featured-badge">Featured</span>
       {% endif %}
       <div class="project-card-inner">
-        <h3><a href="{{ tool.url | relative_url | escape }}">{{ tool.title | escape }}</a></h3>
+        <h2><a href="{{ tool.url | relative_url | escape }}">{{ tool.title | escape }}</a></h2>
         {% if tool.description %}
         <p class="project-description">{{ tool.description | strip_html | truncatewords: 30 | escape }}</p>
         {% endif %}
