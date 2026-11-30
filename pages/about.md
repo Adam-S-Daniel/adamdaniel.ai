@@ -1,37 +1,12 @@
 ---
-title: About Me
+title: About
 layout: page
-permalink: /pages/about/
-published: false  # Set to true (or delete this line) to restore the About page.
+permalink: /about/
+published: true
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+I'm Adam Daniel, a freelance AI engineer. I write here about working with AI coding agents: [GHA-bench](/blog/introducing-gha-bench/), a benchmark of how well they write and test GitHub Actions, what happened when Codex auto-review let Codex kill all my running processes, and passages from other people worth quoting.
 
-## Duis Aute Irure
+The [Tools](/tools/) section has two interactive pieces: a map of what Claude remembers and where, and an explorer for the checks, skills, and rules my own agents work under.
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident:
-
-- Curabitur pretium tincidunt lacus, nulla gravida orci a odio
-- Nullam varius turpis et commodo pharetra, est eros bibendum elit
-- Pellentesque fermentum dolor, aliquam quam lectus facilisis auctor
-- Maecenas aliquet mollis lectus vivamus consectetuer risus
-
-Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam.
-
-## Praesent Dapibus
-
-Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, accumsan porttitor, facilisis luctus, metus.
-
-Phasellus ultrices nulla quis nibh. Quisque a lectus. Donec consectetuer ligula vulputate sem tristique cursus. Nam nulla quam, gravida non, commodo a, sodales sit amet, nisi.
-
-## Nulla Facilisi
-
-**Lorem**: ipsum, dolor, sit, amet, consectetur
-**Adipiscing**: elit, sed, do, eiusmod, tempor
-**Incididunt**: ut, labore, et, dolore, magna
-**Aliqua**: ut, enim, ad, minim, veniam
-**Nostrud**: exercitation, ullamco, laboris
-
-## Morbi Lectus
-
-Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa. Fusce ac turpis quis ligula lacinia aliquet. Mauris ipsum. Nulla metus metus, ullamcorper vel, tincidunt sed, euismod in, nibh.
+The best way to reach me is on [LinkedIn](https://www.linkedin.com/in/adam-s-daniel) or [Mastodon](https://hachyderm.io/@superoutrigger).

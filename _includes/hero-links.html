@@ -1,7 +1,7 @@
 {%- comment -%}
   Homepage hero link rail, as picked in docs/design/links-playground.html
   (variant 1 "Divided rail"): every way to read the posts, a divider, then
-  LinkedIn on its own. Profile URLs come from cross_post.profiles in
+  who writes them: About and LinkedIn. Profile URLs come from cross_post.profiles in
   _config.yml; a missing one drops its link. HN renders only once
   hero.hacker_news_id is set. Tests: scripts/test-hero-links-include.rb.
 {%- endcomment -%}
@@ -21,12 +21,13 @@
     <a class="hero-link" href="https://news.ycombinator.com/submitted?id={{ hn_id | escape }}" rel="noopener noreferrer" aria-label="Adam Daniel on Hacker News">HN</a>
     {%- endif %}
   </div>
-  {%- if profiles.linkedin %}
   <span class="hero-links-rule" aria-hidden="true"></span>
   <div class="hero-links-group">
+    <a class="hero-link" href="{{ '/about/' | relative_url }}">About</a>
+    {%- if profiles.linkedin %}
     <a class="hero-link hero-link-li" href="{{ profiles.linkedin | escape }}" rel="noopener noreferrer" aria-label="Adam Daniel on LinkedIn">LinkedIn<span aria-hidden="true">↗</span></a>
+    {%- endif %}
   </div>
-  {%- endif %}
 </div>
 <style>
   .hero-links-rail { gap: 0; }

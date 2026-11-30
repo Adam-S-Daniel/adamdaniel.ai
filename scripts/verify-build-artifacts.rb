@@ -686,13 +686,13 @@ end
 
 # The main nav marks the current section for assistive technology (#4127, the
 # theme header's contract from cms-platform#737): the link to a section index
-# (/blog/, /tools/) carries aria-current="page" on that index and
+# (/blog/, /tools/, /about/) carries aria-current="page" on that index and
 # aria-current="true" on a page under it, matched on whole URL segments, and
 # keeps class="active" on both. This site's _includes/header.html overrides the
 # gem's, so a bump that changes the gem header does not reach it unless the
 # override is updated too. A page with no such link in its nav (a standalone
 # layout) says nothing about it and is skipped.
-NAV_SECTIONS = %w[/blog/ /tools/].freeze
+NAV_SECTIONS = %w[/blog/ /tools/ /about/].freeze
 nav_current = lambda do |href, path|
   if path == href then "page"
   elsif path.start_with?(href) then "true"
