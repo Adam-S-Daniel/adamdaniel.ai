@@ -4,7 +4,7 @@
 # Unit tests for _includes/hero-links.html, the homepage hero's link rail picked
 # in docs/design/links-playground.html (variant 1 "Divided rail", ord=blog,
 # li=rule, rss=hero, ic=off): Blog, RSS, Mastodon, Substack, HN, a divider,
-# then LinkedIn on its own. No build, no network:
+# then About and LinkedIn. No build, no network:
 #
 #   ruby scripts/test-hero-links-include.rb
 #
@@ -54,9 +54,9 @@ def expect(condition, message)
   raise message unless condition
 end
 
-test "reading links come in playground order, LinkedIn last" do
+test "reading links come in playground order, then About and LinkedIn" do
   got = labels(render(hn: "someone"))
-  expect(got == %w[Blog RSS Mastodon Substack HN LinkedIn], got.inspect)
+  expect(got == %w[Blog RSS Mastodon Substack HN About LinkedIn], got.inspect)
 end
 
 test "hrefs come from the site config" do
@@ -64,7 +64,8 @@ test "hrefs come from the site config" do
   want = {
     "Blog" => "/blog/", "RSS" => "/feed.xml",
     "Mastodon" => PROFILES["mastodon"], "Substack" => PROFILES["substack"],
-    "HN" => "https://news.ycombinator.com/submitted?id=someone", "LinkedIn" => PROFILES["linkedin"]
+    "HN" => "https://news.ycombinator.com/submitted?id=someone", "About" => "/about/",
+    "LinkedIn" => PROFILES["linkedin"]
   }
   want.each { |label, href| expect(link(html, label)&.attributes&.[]("href") == href, "#{label}: #{html}") }
 end
@@ -76,14 +77,20 @@ end
 
 test "a missing profile drops its link" do
   got = labels(render(profiles: PROFILES.reject { |k, _| k == "substack" }))
-  expect(got == %w[Blog RSS Mastodon LinkedIn], got.inspect)
+  expect(got == %w[Blog RSS Mastodon About LinkedIn], got.inspect)
 end
 
-test "LinkedIn sits after an aria-hidden divider, apart from the reading links" do
+test "About stays after the divider when LinkedIn is not configured" do
+  r = root(render(profiles: PROFILES.reject { |k, _| k == "linkedin" }))
+  groups = REXML::XPath.match(r, ".//*[contains(@class,'hero-links-group')]")
+  expect(REXML::XPath.match(groups[1], ".//a").map { |a| a.text.to_s.strip } == ["About"], groups[1].to_s)
+end
+
+test "About and LinkedIn sit after an aria-hidden divider, apart from the reading links" do
   r = root(render(hn: "someone"))
   groups = REXML::XPath.match(r, ".//*[contains(@class,'hero-links-group')]")
   expect(groups.size == 2, "expected 2 groups, got #{groups.size}")
-  expect(REXML::XPath.match(groups[1], ".//a").map { |a| a.text.to_s.strip } == ["LinkedIn"], groups[1].to_s)
+  expect(REXML::XPath.match(groups[1], ".//a").map { |a| a.text.to_s.strip } == %w[About LinkedIn], groups[1].to_s)
   rule = REXML::XPath.first(r, ".//*[contains(@class,'hero-links-rule')]")
   expect(rule && rule.attributes["aria-hidden"] == "true", rule.to_s)
   kids = REXML::XPath.match(r, "./*/*")
@@ -107,5 +114,5 @@ test "LinkedIn keeps its accessible name" do
   expect(a.attributes["aria-label"] == "Adam Daniel on LinkedIn", a.to_s)
 end
 
-puts "#{$failures.empty? ? 'All' : "#{$failures.size} FAILED of"} 7 hero-links tests#{$failures.empty? ? ' passed' : ''}."
+puts "#{$failures.empty? ? 'All' : "#{$failures.size} FAILED of"} 8 hero-links tests#{$failures.empty? ? ' passed' : ''}."
 exit($failures.empty? ? 0 : 1)

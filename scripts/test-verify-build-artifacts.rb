@@ -388,6 +388,16 @@ bad("the header override's `contains '/blog'` substring match lights Blog on /ta
   path = File.join(d, "_includes/header.html")
   File.write(path, File.read(path).sub("elsif _nav_prefix == _nav_href", "elsif page.url contains '/blog'"))
 end
+bad("the About nav link loses aria-current on /about/ (#4118)",
+    %r{NAV CURRENT: the /about/ link .*/about/ has aria-current=nil},
+    site: lambda { |d|
+      path = File.join(d, "_site/about/index.html")
+      html = File.read(path)
+      stripped = html.sub(/ aria-current="page"(>About<)/, "\\1")
+      raise "case setup: the About nav link with aria-current was not found" if stripped == html
+
+      File.write(path, stripped)
+    }) { |_d| }
 bad("a link to a missing page",
     %r{BROKEN LINK: /nowhere/ is not built \(linked from /blog/lnk/ \(source: _posts/2026-10-05-lnk\.md\)}) do |d|
   post(d, "2026-10-05-lnk.md", {}, "[x](/nowhere/)\n")
@@ -481,7 +491,7 @@ bad("unresolved Liquid leaking into the home page (no linked post has braces)",
   Dir.glob(File.join(d, "_posts", "*gha-bench*")).each { |f| File.delete(f) }
   write(d, "_includes/home-leak.html", "{% raw %}{{ home_leak }}{% endraw %}\n")
   f = File.join(d, "index.html")
-  File.write(f, File.read(f).sub(/\n<\/div>\n\z/, "\n{% include home-leak.html %}\n</div>\n"))
+  File.write(f, "#{File.read(f).chomp}\n{% include home-leak.html %}\n")
 end
 bad("unresolved Liquid leaking into feed.xml chrome",
     /UNRESOLVED LIQUID: feed\.xml contains "\{\{ feed_leak \}\}"/) do |d|

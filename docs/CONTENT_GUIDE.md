@@ -219,7 +219,7 @@ For one-off static pages outside the blog/projects flow. Click
 
 - **Title** — the heading and browser tab title.
 - **Permalink** — the URL the page lives at. Defaults to `/pages/`,
-  which you finish (e.g. `/pages/about/`). Must start and end with
+  which you finish (e.g. `/pages/colophon/`) or replace (the About page lives at `/about/`). Must start and end with
   a slash. **Don't change this on an existing page** — that breaks
   inbound links.
 - **Published** — same gate as posts; OFF means the page is a draft.
