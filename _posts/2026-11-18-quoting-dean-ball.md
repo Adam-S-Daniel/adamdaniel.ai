@@ -2,6 +2,8 @@
 title: "Must-Read: Dean Ball Speaks Out About The AI “Silent Consensus”"
 slug: quoting-dean-ball
 date: 2026-11-18 17:52:00 -0500
+tags:
+  - quotes
 featured_image: /assets/images/uploads/img_2020.jpeg
 featured_image_alt: Dean Ball, from https://www.deanball.com/
 published: true
