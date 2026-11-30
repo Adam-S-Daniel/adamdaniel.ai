@@ -357,6 +357,15 @@ bad("the Tools embed_src field stops being required (#4116)",
   seam = File.join(d, "admin/collections.site.yml")
   File.write(seam, File.read(seam).sub(/(name: embed_src,[^}]*?)required: true/, '\1required: false'))
 end
+bad("a Tools card title goes back to <h3>, skipping a level under the page <h1>",
+    %r{TOOLS HEADINGS: _site/tools/index\.html card titles are \["h3"\], not h2}) do |d|
+  f = File.join(d, "tools/index.html")
+  html = File.read(f)
+  edited = html.gsub(%r{<(/?)h2>}, '<\\1h3>')
+  raise "case setup: no <h2> card title in tools/index.html" if edited == html
+
+  File.write(f, edited)
+end
 bad("the Tools index goes back to the wide container (#4115)",
     %r{TOOLS LAYOUT: _site/tools/index\.html has an element with class `container--wide`}) do |d|
   f = File.join(d, "tools/index.html")

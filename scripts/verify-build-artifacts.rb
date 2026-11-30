@@ -967,6 +967,16 @@ check("/tools/ uses the standard content column (no container--wide)",
       "heading would not line up with the site header; use the plain `container` in tools/index.html") do
   tags(tools_index, "div").none? { |d| d["class"].to_s.split.include?("container--wide") }
 end
+# A tool card's title is the level under the page's <h1>: an <h3> there skips a
+# level (Lighthouse heading-order, axe heading-order).
+card_titles = []
+check("/tools/ card titles are <h2> under the page <h1>",
+      -> { "TOOLS HEADINGS: _site/tools/index.html card titles are #{card_titles.map(&:name).uniq.inspect}, " \
+           "not h2 — a card title sits directly under the page <h1>; use <h2> in tools/index.html" }) do
+  require "nokogiri"
+  card_titles = Nokogiri::HTML5.parse(tools_index).css("article.project-card .project-card-inner > :first-child")
+  card_titles.all? { |h| h.name == "h2" }
+end
 glob(File.join(ROOT, "_data", "tool_sources", "*.yml")).each do |src|
   guard(rel_path(src)) do
     slug = File.basename(src, ".yml")

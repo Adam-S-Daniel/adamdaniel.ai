@@ -8,7 +8,8 @@
 #
 #   ruby scripts/test-hero-links-include.rb
 #
-# Plain assertions, no test framework (same reason as test-favicon-include.rb).
+# Plain assertions, no test framework: minitest is a bundled gem a bare Ruby
+# may not be able to load.
 
 begin
   require "liquid"
@@ -114,5 +115,24 @@ test "LinkedIn keeps its accessible name" do
   expect(a.attributes["aria-label"] == "Adam Daniel on LinkedIn", a.to_s)
 end
 
-puts "#{$failures.empty? ? 'All' : "#{$failures.size} FAILED of"} 8 hero-links tests#{$failures.empty? ? ' passed' : ''}."
+# axe label-content-name-mismatch / WCAG 2.5.3 (Label in Name): a link whose
+# aria-label replaces its text must still contain the words it shows, so a
+# voice-control user can say what they see.
+def visible_text(el)
+  return "" if el.attributes["aria-hidden"] == "true"
+
+  el.children.map { |c| c.is_a?(REXML::Text) ? c.value : (c.is_a?(REXML::Element) ? visible_text(c) : "") }.join
+end
+
+test "every aria-label contains the link's visible text" do
+  labeled = links(render(hn: "someone")).select { |a| a.attributes["aria-label"] }
+  expect(labeled.map { |a| a.text.to_s.strip }.sort == %w[HN LinkedIn], labeled.map(&:to_s).inspect)
+  labeled.each do |a|
+    shown = visible_text(a).gsub(/\s+/, " ").strip
+    expect(a.attributes["aria-label"].downcase.include?(shown.downcase),
+           "aria-label #{a.attributes['aria-label'].inspect} does not contain the visible text #{shown.inspect}")
+  end
+end
+
+puts "#{$failures.empty? ? 'All' : "#{$failures.size} FAILED of"} 9 hero-links tests#{$failures.empty? ? ' passed' : ''}."
 exit($failures.empty? ? 0 : 1)
