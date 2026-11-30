@@ -78,9 +78,9 @@
 #      edits `_posts` are asserted; key names inside `backend` are not.
 #   6. `/tags/<slug>/` archives and the `/tags/` index come from the gem's
 #      auto_tag_pages.rb; only their canonical/link/Liquid checks apply.
-#   7. A `<nav>` landmark on the home page (this site's own
-#      `_includes/header.html` overrides the gem's; the check accepts any
-#      `<nav>` and any attribute quoting).
+#   7. A `<nav>` landmark on the home page (the gem's `_includes/header.html`:
+#      Blog plus `_config.yml` `cms.nav_links`; the check accepts any `<nav>`
+#      and any attribute quoting).
 #   8. The `canary` layout + `_config.yml` defaults make `/e2e/*` pages
 #      noindex (site-owned config, gem-owned layout).
 #   9. The gem's `post` layout wraps the post body in `<div class="post-content">`
@@ -669,7 +669,7 @@ home_html = read(File.join(SITE, "index.html")).to_s
 nav_blocks = clean_html(home_html).scan(%r{<nav\b[^>]*>.*?</nav>}mi)
 check("home page has a navigation landmark (<nav>)",
       "NAV: the home page has no <nav> element — the site header/navigation did not render " \
-      "(check _includes/header.html and the layout)") { !nav_blocks.empty? }
+      "(check `cms.nav_links` in _config.yml, any _includes/header.html override and the layout)") { !nav_blocks.empty? }
 nav_links = nav_blocks.flat_map { |b| tags(b, "a").map { |a| a["href"].to_s.strip } }.reject(&:empty?).uniq
 check("the navigation has links (#{nav_links.size})",
       "NAV: the home page <nav> has no links") { !nav_links.empty? }
@@ -681,21 +681,22 @@ nav_links.each do |href|
 
   check("nav link #{href} resolves to a built page",
         "NAV LINK: #{href} in the main navigation is not built — fix the link in " \
-        "_includes/header.html or restore/publish the page it points to") { !built_file(path).nil? }
+        "`cms.nav_links` in _config.yml or restore/publish the page it points to") { !built_file(path).nil? }
 end
 
 # The main nav marks the current section for assistive technology (#4127, the
 # theme header's contract from cms-platform#737): the link to a section index
 # (/blog/, /tools/, /about/) carries aria-current="page" on that index and
 # aria-current="true" on a page under it, matched on whole URL segments, and
-# keeps class="active" on both. This site's _includes/header.html overrides the
-# gem's, so a bump that changes the gem header does not reach it unless the
-# override is updated too. A page with no such link in its nav (a standalone
-# layout) says nothing about it and is skipped.
+# keeps class="active" on both. Blog also counts /tags/ as its section
+# (cms-platform#757). The header is the gem's; Tools and About come from
+# `cms.nav_links` in _config.yml. A page with no such link in its nav (a
+# standalone layout) says nothing about it and is skipped.
 NAV_SECTIONS = %w[/blog/ /tools/ /about/].freeze
+NAV_ALSO_UNDER = { "/blog/" => %w[/tags/] }.freeze
 nav_current = lambda do |href, path|
   if path == href then "page"
-  elsif path.start_with?(href) then "true"
+  elsif ([href] + NAV_ALSO_UNDER.fetch(href, [])).any? { |under| path.start_with?(under) } then "true"
   end
 end
 NAV_SECTIONS.each do |section_href|
@@ -704,7 +705,9 @@ NAV_SECTIONS.each do |section_href|
     seen = 0
     site_pages.each do |file|
       nav = clean_html(read(file).to_s).scan(%r{<nav\b[^>]*>.*?</nav>}mi).join
-      link = tags(nav, "a").find { |a| norm(site_path(a["href"].to_s.strip)) == section_href }
+      # A link that lost its trailing slash still serves the section index, but
+      # the header then matches only its exact page: find it and judge it.
+      link = tags(nav, "a").find { |a| norm(site_path(a["href"].to_s.strip)).sub(%r{/?\z}, "/") == section_href }
       next unless link
 
       seen += 1
@@ -726,8 +729,9 @@ NAV_SECTIONS.each do |section_href|
     check("the #{section_href} nav link marks the current section on #{seen} pages",
           "NAV CURRENT: the #{section_href} link in the main navigation has the wrong " \
           "aria-current/active state on #{wrong.size} page(s): #{wrong.first(3).join('; ')} — " \
-          "_includes/header.html must emit aria-current=\"page\" on #{section_href} and " \
-          "aria-current=\"true\" under it (whole-segment match), as the theme header does") do
+          "the header must emit aria-current=\"page\" on #{section_href} and " \
+          "aria-current=\"true\" under it (whole-segment match), as the theme header does " \
+          "for a `cms.nav_links` url with a trailing slash") do
       wrong.empty?
     end
   end
@@ -736,13 +740,9 @@ end
 # --------------------------------------------------------------------------
 section "favicon: the site's own AD icon set is built and linked from every page"
 # The theme's placeholder favicon.svg is what this site served until the AD mark
-# shadowed it; favicon.ico and apple-touch-icon.png used to 404.
-puts "  (include branching: scripts/test-favicon-include.rb)"
-favicon_include_passed = system(RbConfig.ruby, File.join(__dir__, "test-favicon-include.rb"))
-check("scripts/test-favicon-include.rb passes (output above)",
-      "FAVICON INCLUDE: scripts/test-favicon-include.rb failed — _includes/favicon.html no longer " \
-      "honors `cms.favicon_url` or no longer links the icon set, or assets/favicon.svg is no longer " \
-      "the outlined-path AD monogram (output above)") { favicon_include_passed == true }
+# shadowed it; favicon.ico and apple-touch-icon.png used to 404. The <link>s are
+# the theme's favicon.html (v0.1.197+), which links /favicon.ico and
+# /apple-touch-icon.png because the site ships both at its root.
 
 # PNG width/height from the IHDR chunk; nil when the bytes are not a PNG.
 def png_size(bytes)
@@ -782,20 +782,66 @@ check("/assets/favicon.svg is well-formed XML (browsers refuse to draw a malform
   doc = REXML::Document.new(favicon_svg)
   !doc.root.nil? && doc.root.name == "svg"
 end
+
+# The AD monogram, option #13: near-black tile, cobalt glow, pale-blue letters
+# outlined as one path. Parsed with REXML, never a regex scan.
+svg_root = begin
+  REXML::Document.new(favicon_svg).root
+rescue REXML::ParseException
+  nil
+end
+svg_els = ->(name) { svg_root ? REXML::XPath.match(svg_root, ".//*[local-name()='#{name}']") : [] }
+svg_attrs = ->(el, *names) { names.map { |n| el.attributes[n] } }
+check("/assets/favicon.svg is a 64x64 icon labeled AD",
+      "FAVICON SVG: _site/assets/favicon.svg must have viewBox=\"0 0 64 64\" and aria-label=\"AD\"") do
+  svg_root && svg_attrs.call(svg_root, "viewBox", "aria-label") == ["0 0 64 64", "AD"]
+end
+check("/assets/favicon.svg draws its letters as one filled outline path, not <text>",
+      "FAVICON SVG: _site/assets/favicon.svg must draw the letters as one filled #d8e4ff <path> " \
+      "with no stroke and no <text> (a browser tab has no Fira Code to draw text with)") do
+  paths = svg_els.call("path")
+  svg_els.call("text").empty? && paths.size == 1 && paths[0].attributes["fill"] == "#d8e4ff" &&
+    paths[0].attributes["d"].to_s.length > 100 && paths[0].attributes["stroke"].nil?
+end
+check("/assets/favicon.svg is a near-black rounded tile with a cobalt glow overlay",
+      "FAVICON SVG: _site/assets/favicon.svg must be a 64x64 rx=14 #04060f tile under a url(#glow) " \
+      "overlay, with one radialGradient#glow (50% 55% 60%) from #285aff at 0.55 to 0") do
+  tile, glow = svg_els.call("rect")
+  grads = svg_els.call("radialGradient")
+  stops = grads.size == 1 ? REXML::XPath.match(grads[0], "*[local-name()='stop']") : []
+  svg_els.call("rect").size == 2 &&
+    svg_attrs.call(tile, "width", "height", "rx", "fill") == %w[64 64 14 #04060f] &&
+    svg_attrs.call(glow, "width", "height", "rx", "fill") == ["64", "64", "14", "url(#glow)"] &&
+    grads.size == 1 && grads[0].attributes["id"] == "glow" &&
+    svg_attrs.call(grads[0], "cx", "cy", "r") == %w[50% 55% 60%] &&
+    stops.map { |st| svg_attrs.call(st, "offset", "stop-color", "stop-opacity") } ==
+      [["0", "#285aff", "0.55"], ["1", "#285aff", "0"]]
+end
+check("/assets/favicon.svg letters sit upright on the y=43 baseline",
+      "FAVICON SVG: the A in _site/assets/favicon.svg is not upright on the y=43 baseline " \
+      "(its outer outline must bottom out at 43, top out between 20 and 24, and be wider at the feet)") do
+  d = svg_els.call("path").first&.attributes&.[]("d").to_s
+  # The first subpath is the A's outer outline (straight segments only).
+  a = d.split(/(?=M)/).first.to_s.scan(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/).map { |x, y| [x.to_f, y.to_f] }
+  ys = a.map(&:last)
+  span = ->(y) { xs = a.select { |_, v| v == y }.map(&:first); xs.max - xs.min }
+  !a.empty? && ys.max.round(2) == 43.0 && ys.min.between?(20.0, 24.0) && span.call(ys.min) < span.call(ys.max)
+end
 favicon_url = config.dig("cms", "favicon_url") if config["cms"].is_a?(Hash)
 [["/", "index.html"], ["/404.html", "404.html"]].each do |label, rel|
   links = tags(read(File.join(SITE, rel)).to_s, "link")
   icons = links.select { |l| l["rel"].to_s.split.include?("icon") }.map { |l| l["href"] }
   check("#{label} <head> links the Apple touch icon",
         "FAVICON LINK: _site/#{rel} has no <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\"> — " \
-        "check _includes/favicon.html") do
+        "the theme's favicon.html links it only while /apple-touch-icon.png is at the site root") do
     links.any? { |l| l["rel"] == "apple-touch-icon" && l["href"] == "/apple-touch-icon.png" }
   end
   if favicon_url.to_s.empty?
-    check("#{label} <head> links favicon.ico and the SVG icon",
-          "FAVICON LINK: _site/#{rel} must link /favicon.ico and /assets/favicon.svg as rel=icon " \
-          "(found #{icons.inspect}) — check _includes/favicon.html") do
-      (["/favicon.ico", "/assets/favicon.svg"] - icons).empty?
+    check("#{label} <head> links favicon.ico, then the SVG icon",
+          "FAVICON LINK: _site/#{rel} must link /favicon.ico, then /assets/favicon.svg, as its " \
+          "rel=icon links (found #{icons.inspect}) — the theme's favicon.html links the .ico only " \
+          "while /favicon.ico is at the site root") do
+      icons == ["/favicon.ico", "/assets/favicon.svg"]
     end
   else
     check("#{label} <head> links cms.favicon_url as its icon",

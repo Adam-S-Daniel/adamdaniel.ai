@@ -54,9 +54,10 @@ Wiring (site-owned, not platform base):
   screen" + "Source" links (`page.source_url`), and the markdown body.
 - **Index** — `tools/index.html` (`/tools/`), modeled on `projects/index.html`;
   `featured: true` entries sort first.
-- **Nav** — `_includes/header.html` is a **local override** of the gem header
-  (Jekyll prefers site `_includes`/`_layouts` over the theme gem's) that adds
-  the Tools link. Re-sync it with the gem header on a platform bump.
+- **Nav** — the gem's header renders Blog, then each entry of `cms.nav_links`
+  in `_config.yml` (Tools, About). The site has no `_includes/header.html`
+  override since v0.1.197; add a section to the nav by adding an entry there,
+  with a trailing slash on its `url` so pages under it are marked current.
 - **CMS** — `admin/collections.site.yml` adds the **Tools** collection to Decap
   (`embed_src` is `required: true`: a Tool without an embed is an empty page, #4116);
   the gem's `decap_config_hook.rb` splices it into the generated

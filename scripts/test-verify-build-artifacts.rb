@@ -59,6 +59,21 @@ def mutate_memory_map_embed(dir)
   File.write(path, dom.to_html)
 end
 
+# A file the cms-platform theme gem ships, e.g. gem_file("_includes", "header.html").
+def gem_file(*parts)
+  File.join(Gem.loaded_specs.fetch("cms-platform-theme").full_gem_path, *parts)
+end
+
+# Edit `_config.yml` (the `cms.nav_links` list, say); the case setup fails if nothing changed.
+def edit_config(dir, from, to)
+  path = File.join(dir, "_config.yml")
+  text = File.read(path)
+  edited = text.sub(from, to)
+  raise "case setup: #{from.inspect} was not found in _config.yml" if edited == text
+
+  File.write(path, edited)
+end
+
 def post(dir, name, front, body = "Body text.\n")
   front = { "title" => "A post" }.merge(front)
   yaml = front.map { |k, v| "#{k}: #{v}" }.join("\n")
@@ -347,11 +362,27 @@ bad("the Tools index goes back to the wide container (#4115)",
   f = File.join(d, "tools/index.html")
   File.write(f, File.read(f).sub('<div class="container">', '<div class="container container--wide">'))
 end
-bad("the icon include stops linking the Apple touch icon",
-    /FAVICON LINK: _site\/index\.html has no <link rel="apple-touch-icon"/) do |d|
-  f = File.join(d, "_includes/favicon.html")
-  File.write(f, File.read(f).sub(/^<link rel="apple-touch-icon".*\n?/, ""))
-end
+# The icon <link>s are the theme's favicon.html, so these strip one from the built home page.
+bad("the home page stops linking the Apple touch icon",
+    /FAVICON LINK: _site\/index\.html has no <link rel="apple-touch-icon"/,
+    site: lambda { |d|
+      path = File.join(d, "_site/index.html")
+      html = File.read(path)
+      stripped = html.sub(%r{<link rel="apple-touch-icon" href="/apple-touch-icon\.png">}, "")
+      raise "case setup: the Apple touch icon link was not found" if stripped == html
+
+      File.write(path, stripped)
+    }) { |_d| }
+bad("the home page stops linking favicon.ico",
+    %r{FAVICON LINK: _site/index\.html must link /favicon\.ico, then /assets/favicon\.svg.*found \["/assets/favicon\.svg"\]},
+    site: lambda { |d|
+      path = File.join(d, "_site/index.html")
+      html = File.read(path)
+      stripped = html.sub(%r{<link rel="icon" href="/favicon\.ico" sizes="32x32">}, "")
+      raise "case setup: the favicon.ico link was not found" if stripped == html
+
+      File.write(path, stripped)
+    }) { |_d| }
 bad("favicon.svg falls back to the theme placeholder",
     /FAVICON: _site\/assets\/favicon\.svg is not the site's AD monogram/) { |d| File.delete(File.join(d, "assets/favicon.svg")) }
 bad("favicon.svg has `--` inside an XML comment (not well-formed, browsers cannot decode it)",
@@ -360,7 +391,7 @@ bad("favicon.svg has `--` inside an XML comment (not well-formed, browsers canno
   File.write(f, File.read(f).sub("<!--", "<!-- tokens --bg-1 and --accent;"))
 end
 bad("favicon.svg draws the letters with <text> (a tab has no Fira Code to draw it)",
-    /FAVICON INCLUDE: scripts\/test-favicon-include\.rb failed/) do |d|
+    /FAVICON SVG: _site\/assets\/favicon\.svg must draw the letters as one filled #d8e4ff <path>/) do |d|
   f = File.join(d, "assets/favicon.svg")
   File.write(f, File.read(f).sub(/<path fill="#d8e4ff"[^>]*\/>/, '<text x="32" y="43" fill="#d8e4ff">AD</text>'))
 end
@@ -370,24 +401,42 @@ bad("apple-touch-icon.png is not a 180x180 PNG",
 bad("favicon.ico lacks the 16 px image",
     /FAVICON: _site\/favicon\.ico is missing or is not an ICO of PNG images with 16 and 32 px entries/,
     site: ->(d) { File.binwrite(File.join(d, "_site/favicon.ico"), "\x00\x00\x01\x00\x00\x00".b) }) { |_d| }
-# #4127: the site header override must emit the theme header's aria-current contract.
-bad("the header override drops aria-current (#4127)",
-    %r{NAV CURRENT: the /blog/ link in the main navigation has the wrong aria-current/active state.*/blog/ has aria-current=nil}) do |d|
-  path = File.join(d, "_includes/header.html")
-  File.write(path, File.read(path).gsub(/ aria-current="(page|true)"/, ""))
+# #4127: the nav must keep the theme header's aria-current contract. The header
+# is the gem's; a `cms.nav_links` url without its trailing slash matches only
+# its exact page, so /tools/ itself and every page under it lose the state.
+bad("a nav_links url without its trailing slash drops aria-current (#4127)",
+    %r{NAV CURRENT: the /tools/ link in the main navigation has the wrong aria-current/active state.*: /tools/ has aria-current=nil}) do |d|
+  edit_config(d, /^(\s+url: \/tools)\/$/, '\1')
 end
-bad("the header override drops aria-current with posts sorting before /blog/index.html (#4608)",
-    %r{NAV CURRENT: the /blog/ link in the main navigation has the wrong aria-current/active state.*/blog/ has aria-current=nil}) do |d|
-  %w[aa ab ac ad].each { |slug| post(d, "2026-10-05-#{slug}.md", {}) }
-  path = File.join(d, "_includes/header.html")
-  File.write(path, File.read(path).gsub(/ aria-current="(page|true)"/, ""))
+bad("a nav_links url without its trailing slash, with tools sorting before /tools/index.html (#4608)",
+    %r{NAV CURRENT: the /tools/ link in the main navigation has the wrong aria-current/active state.*: /tools/ has aria-current=nil}) do |d|
+  %w[aa ab ac ad].each { |slug| tool(d, "#{slug}.md", {}) }
+  edit_config(d, /^(\s+url: \/tools)\/$/, '\1')
 end
-bad("the header override's `contains '/blog'` substring match lights Blog on /tags/blog-x/ (#4127)",
-    %r{NAV CURRENT: the /blog/ link .*/tags/blog-x/ has aria-current="true" class="active" \(expected nil, without class "active"\)}) do |d|
-  post(d, "2026-10-05-blog-tagged.md", { "tags" => "[blog-x]" })
-  path = File.join(d, "_includes/header.html")
-  File.write(path, File.read(path).sub("elsif _nav_prefix == _nav_href", "elsif page.url contains '/blog'"))
-end
+# Whole-segment matching: /blogroll/ is not under /blog/ (the old override's
+# `page.url contains '/blog'` lit it). The gem cannot be configured into that
+# bug, so this lights Blog on the built page.
+bad("the Blog link lights up on /blogroll/, which is not under /blog/ (#4127)",
+    %r{NAV CURRENT: the /blog/ link .*/blogroll/ has aria-current="true" class="active" \(expected nil, without class "active"\)},
+    site: lambda { |d|
+      path = File.join(d, "_site/blogroll/index.html")
+      html = File.read(path)
+      lit = html.sub(%r{<a href="/blog/"\s*>Blog</a>}, '<a href="/blog/" class="active" aria-current="true">Blog</a>')
+      raise "case setup: the plain Blog nav link was not found on /blogroll/" if lit == html
+
+      File.write(path, lit)
+    }) { |d| page(d, "blogroll.md", { "title" => "Blogroll", "permalink" => "/blogroll/" }) }
+# cms-platform#757: the gem's Blog link is current on the tag archives too.
+bad("the Blog link loses aria-current on /tags/ (cms-platform#757)",
+    %r{NAV CURRENT: the /blog/ link .*/tags/ has aria-current=nil class=nil \(expected "true", with class "active"\)},
+    site: lambda { |d|
+      path = File.join(d, "_site/tags/index.html")
+      html = File.read(path)
+      plain = html.sub(%r{<a href="/blog/" class="active" aria-current="true">Blog</a>}, '<a href="/blog/">Blog</a>')
+      raise "case setup: the current Blog nav link was not found on /tags/" if plain == html
+
+      File.write(path, plain)
+    }) { |_d| }
 bad("the About nav link loses aria-current on /about/ (#4118)",
     %r{NAV CURRENT: the /about/ link .*/about/ has aria-current=nil},
     site: lambda { |d|
@@ -405,8 +454,9 @@ end
 bad("a literal unresolved {{ }} injected through a layout/include",
     /UNRESOLVED LIQUID: _site\/blog\/plain-words\/index\.html contains "\{\{ site\.nonexistent_thing \}\}"/) do |d|
   post(d, "2026-10-05-plain-words.md", {}, "Nothing but plain words here.\n")
-  path = File.join(d, "_includes/header.html")
-  File.write(path, "{% raw %}{{ site.nonexistent_thing }}{% endraw %}\n#{File.read(path)}")
+  # A site override of the gem's header that leaks raw Liquid on every page.
+  write(d, "_includes/header.html",
+        "{% raw %}{{ site.nonexistent_thing }}{% endraw %}\n#{File.read(gem_file('_includes', 'header.html'))}")
 end
 bad("a literal unresolved {% %} injected through a tool layout",
     /UNRESOLVED LIQUID: _site\/tools\/plain-tool\/index\.html contains "\{% oops %\}"/) do |d|
@@ -875,7 +925,6 @@ Dir.mktmpdir("verify-matrix-") do |tmp|
   COPY.each { |p| FileUtils.cp_r(File.join(ROOT, p), File.join(base, p)) }
   FileUtils.mkdir_p(File.join(base, "scripts"))
   FileUtils.cp(VERIFIER, File.join(base, "scripts", "verify-build-artifacts.rb"))
-  FileUtils.cp(File.join(ROOT, "scripts", "test-favicon-include.rb"), File.join(base, "scripts"))
   # Helper the verifier shells out to (the GHA-bench widget's weight check).
   FileUtils.cp(File.join(ROOT, "scripts", "check-bws-widget.js"), File.join(base, "scripts", "check-bws-widget.js"))
 
