@@ -9,8 +9,10 @@
 # wall clock (dates are far in the past or far in the future), nothing written
 # outside a temp directory. CI runs this matrix through the verifier's default
 # entrypoint. Each matrix child passes `--artifacts-only` to prevent recursion.
+# Cases run in parallel, VERIFY_MATRIX_JOBS at a time (default: one per CPU;
+# 1 runs them one by one), each in its own scratch copy; output stays in case order.
 #
-# Two kinds of case, each applied one at a time to a scratch copy of the site:
+# Two kinds of case, each applied alone to its own scratch copy of the site:
 #
 # * LEGITIMATE edits (`ok`): ordinary things an author, the CMS or a bot does.
 #   The required check must stay GREEN on every one. A failure here means the
@@ -20,6 +22,7 @@
 #
 # Exit 0 only when every case behaves as declared.
 
+require "etc"
 require "fileutils"
 require "open3"
 require "tmpdir"
@@ -822,7 +825,39 @@ def build_and_verify(scratch, base, env, site_hook, verifier_args)
       env: env, chdir: scratch)
 end
 
+# One case in its own scratch dir, removed afterwards: its PASS/FAIL line (and
+# excerpt) as text, so the caller can print every case in order.
+def run_case(c, i, scratch, base)
+  out, status = build_and_verify(scratch, base, c[:env] || {}, c[:site], c[:verifier_args]) do |d|
+    c[:edit]&.call(d)
+  end
+  backtrace = out.match?(/\.rb:\d+:in [`']/) || out.include?("(RuntimeError)")
+  fail_lines = out.lines.grep(/^  FAIL /)
+  good =
+    if c[:kind] == :ok
+      status.success? && !backtrace && out.include?("build-artifact assertions passed") &&
+        c[:expect].all? { |re| out.match?(re) }
+    else
+      !status.success? && !backtrace && !fail_lines.empty? &&
+        c[:expect].all? { |re| out.match?(re) }
+    end
+  count = out[/All (\d+) build-artifact/, 1] || out[/(\d+) of (\d+) assertion/, 2]
+  text = format("%-4s %-3d %s%s\n", good ? "PASS" : "FAIL", i + 1, c[:name],
+                count ? " [#{count} assertions]" : "")
+  unless good
+    excerpt = out.lines.grep(/FAIL|raised|\.rb:|passed/).first(8).map { |l| "       #{l}" }.join
+    text += excerpt.end_with?("\n") ? excerpt : "#{excerpt}\n"
+  end
+  [good, text]
+ensure
+  FileUtils.rm_rf(scratch)
+end
+
 filter = ARGV.first
+selected = CASES.each_index.select { |i| !filter || CASES[i][:name].include?(filter) }
+jobs = Integer(ENV.fetch("VERIFY_MATRIX_JOBS", ""), exception: false)
+jobs = Etc.nprocessors unless jobs&.positive?
+jobs = jobs.clamp(1, [selected.size, 1].max)
 results = []
 Dir.mktmpdir("verify-matrix-") do |tmp|
   base = File.join(tmp, "base")
@@ -834,31 +869,41 @@ Dir.mktmpdir("verify-matrix-") do |tmp|
   # Helper the verifier shells out to (the GHA-bench widget's weight check).
   FileUtils.cp(File.join(ROOT, "scripts", "check-bws-widget.js"), File.join(base, "scripts", "check-bws-widget.js"))
 
-  CASES.each_with_index do |c, i|
-    next if filter && !c[:name].include?(filter)
-
-    scratch = File.join(tmp, "case")
-    out, status = build_and_verify(scratch, base, c[:env] || {}, c[:site], c[:verifier_args]) do |d|
-      c[:edit]&.call(d)
-    end
-    backtrace = out.match?(/\.rb:\d+:in [`']/) || out.include?("(RuntimeError)")
-    fail_lines = out.lines.grep(/^  FAIL /)
-    good =
-      if c[:kind] == :ok
-        status.success? && !backtrace && out.include?("build-artifact assertions passed") &&
-          c[:expect].all? { |re| out.match?(re) }
-      else
-        !status.success? && !backtrace && !fail_lines.empty? &&
-          c[:expect].all? { |re| out.match?(re) }
+  # Workers pull case indexes in order and hand back [index, [good, text]] or
+  # [index, exception]. The main thread prints the finished in-order prefix,
+  # so the output matches a one-at-a-time run byte for byte.
+  todo = Queue.new
+  selected.each { |i| todo << i }
+  todo.close
+  done = Queue.new
+  workers = Array.new(jobs) do
+    Thread.new do
+      while (i = todo.pop)
+        begin
+          done << [i, run_case(CASES[i], i, File.join(tmp, "case-#{i}"), base)]
+        rescue Exception => e # rubocop:disable Lint/RescueException -- re-raised by the main thread
+          done << [i, e]
+        end
       end
-    count = out[/All (\d+) build-artifact/, 1] || out[/(\d+) of (\d+) assertion/, 2]
-    puts format("%-4s %-3d %s%s", good ? "PASS" : "FAIL", i + 1, c[:name],
-                count ? " [#{count} assertions]" : "")
-    unless good
-      puts out.lines.grep(/FAIL|raised|\.rb:|passed/).first(8).map { |l| "       #{l}" }.join
     end
-    results << good
   end
+
+  finished = {}
+  error_at = nil
+  selected.each do |i|
+    finished.merge!([done.pop].to_h) until finished.key?(i)
+    outcome = finished.delete(i)
+    if outcome.is_a?(Exception)
+      # Stop handing out cases (every earlier one is printed), let the running ones finish, re-raise.
+      todo.clear
+      error_at = outcome
+      break
+    end
+    print outcome[1]
+    results << outcome[0]
+  end
+  workers.each(&:join)
+  raise error_at if error_at
 end
 
 puts
