@@ -18,9 +18,9 @@ which carry the `e2e-` slug but cannot set the flag. See _config.yml
 `future: true`. {%- endcomment -%}
 {% assign featured_posts = site.posts | where: "published", true | where_exp: "post", "post.feed_exclude != true" | limit: 3 %}
 {% if featured_posts.size > 0 %}
-<section class="home-section">
+<section style="padding: 4rem 0; border-top: 1px solid var(--border);">
   <div class="container">
-    <div class="page-header">
+    <div class="page-header" style="border:none; padding:0; margin-bottom:2rem;">
       <div class="page-header-with-feed">
         <h2>Latest Posts</h2>
         {% include feed-link.html href="/feed.xml" label="Subscribe to all posts (Atom feed)" %}
@@ -58,9 +58,9 @@ which carry the `e2e-` slug but cannot set the flag. See _config.yml
 
 {% assign all_tags = site.all_tags %}
 {% if all_tags and all_tags.size > 0 %}
-<section class="home-section tag-cloud-section">
+<section class="tag-cloud-section" style="padding: 4rem 0; border-top: 1px solid var(--border);">
   <div class="container">
-    <div class="page-header">
+    <div class="page-header" style="border:none; padding:0; margin-bottom:1.5rem;">
       <h2>Tags</h2>
     </div>
     <div class="tag-cloud">
@@ -74,10 +74,3 @@ which carry the `e2e-` slug but cannot set the flag. See _config.yml
   </div>
 </section>
 {% endif %}
-<style>
-  /* The homepage's listing sections: a rule between them, and a section
-     heading without the page-header's own rule. */
-  .home-section { padding: 4rem 0; border-top: 1px solid var(--border); }
-  .home-section .page-header { border: none; padding: 0; margin-bottom: 2rem; }
-  .tag-cloud-section .page-header { margin-bottom: 1.5rem; }
-</style>

@@ -488,7 +488,7 @@ bad("unresolved Liquid leaking into the home page (no linked post has braces)",
   Dir.glob(File.join(d, "_posts", "*gha-bench*")).each { |f| File.delete(f) }
   write(d, "_includes/home-leak.html", "{% raw %}{{ home_leak }}{% endraw %}\n")
   f = File.join(d, "index.html")
-  File.write(f, File.read(f).sub(/\n<\/div>\n\z/, "\n{% include home-leak.html %}\n</div>\n"))
+  File.write(f, "#{File.read(f).chomp}\n{% include home-leak.html %}\n")
 end
 bad("unresolved Liquid leaking into feed.xml chrome",
     /UNRESOLVED LIQUID: feed\.xml contains "\{\{ feed_leak \}\}"/) do |d|
