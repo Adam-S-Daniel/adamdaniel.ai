@@ -4,11 +4,11 @@ excerpt: "Fixture used by the cms-unpublish-republish spec. Never serves at a
   cleanup."
 robots: noindex,nofollow
 title: E2E Unpublish Canary
-slug: e2e-unpublish-canary
 date: 2024-01-02 00:00:00 +0000
 tags: []
 featured_image: ""
-published: false
+published: true
+slug: e2e-unpublish-canary
 sitemap: false
 publish_date: ""
 test_fixture: true
