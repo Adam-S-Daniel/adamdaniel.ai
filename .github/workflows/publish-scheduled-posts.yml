@@ -23,10 +23,12 @@ on:
 # `contents: write` grant belonged to the retired push-to-main shape.
 permissions:
   contents: read
+  id-token: write
 jobs:
   publish:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@v0.1.202
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@0441c450ce4a0a9d5fe6ab06e181385487789ee7
     with:
-      platform_ref: v0.1.202
+      platform_ref: 0441c450ce4a0a9d5fe6ab06e181385487789ee7
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
+      MEDIA_ARCHIVE_CAPTURE_ROLE_ARN: ${{ secrets.MEDIA_ARCHIVE_CAPTURE_ROLE_ARN }}
