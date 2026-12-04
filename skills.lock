@@ -8,7 +8,7 @@
   "sources": [
     {
       "registry": "Adam-S-Daniel/cms-platform",
-      "ref": "938336832240fcdee93a066a51eeed3990a4adb0",
+      "ref": "8b5fee3d20cfd63ecca137b22de0d60317df5959",
       "bundles": [
         "cms-platform"
       ],
@@ -29,7 +29,7 @@
     "adam-coding-anywhere/workflow-path-audit": "sha256:0670bcc52f90c9ce2d22bf13acfcaccdc0c7953e5a4fa3406ffe8703611c9f34",
     "cms-platform/admin-config-render": "sha256:c75ff78f5fa9b95b069587240ec02def03307ed08bd1de2cf518cc02ad2312fa",
     "cms-platform/aws-bootstrap": "sha256:125dd0a42679c948e84a6fdfc49329ae0031083b8249f6d766da828d288e8132",
-    "cms-platform/browser-testing": "sha256:83f07d8c98a0bd1910f6c1362cec1fd2a625f7ad8a2b4588dfc7cd360a4e0e20",
+    "cms-platform/browser-testing": "sha256:ee5e8643cb5bd6777d382ff3f90aa1395e87e502b07ad7f41acf9ea2fa7e186c",
     "cms-platform/ci-watcher-loops": "sha256:21353a6351d1f2ab1eb7cbd97bbc76c562b10d850849c47b2f3abd36fca718cd",
     "cms-platform/cms-stuck-pr-triage": "sha256:55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
     "cms-platform/code-quality": "sha256:8e60d425705fcdf3a6209583cce27116a855ccb8fdb79c80f6966a7856b15abd",
