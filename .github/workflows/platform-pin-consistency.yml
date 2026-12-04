@@ -98,6 +98,6 @@ permissions:
 
 jobs:
   pin-consistency:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-pin-consistency.yml@v0.1.200
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-pin-consistency.yml@b8fe65a7be13677d828e3e3dc312ad0099d520c4
     with:
-      platform_ref: v0.1.200
+      platform_ref: b8fe65a7be13677d828e3e3dc312ad0099d520c4
