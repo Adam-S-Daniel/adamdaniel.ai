@@ -25,8 +25,8 @@ permissions:
   contents: read
 jobs:
   publish:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@v0.1.199
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@2dcd8a26f5cf42ffaee502f35de9f96229afac9a
     with:
-      platform_ref: v0.1.199
+      platform_ref: 2dcd8a26f5cf42ffaee502f35de9f96229afac9a
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
