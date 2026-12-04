@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/Adam-S-Daniel/cms-platform
-  revision: dc521580bb473a03ee08c280fcf80e5534f5dadc
-  tag: v0.1.199
+  revision: 2dcd8a26f5cf42ffaee502f35de9f96229afac9a
+  tag: v0.1.200
   glob: theme/*.gemspec
   specs:
     cms-platform-theme (0.1.4)
