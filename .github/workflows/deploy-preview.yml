@@ -36,14 +36,18 @@ permissions:
 
 jobs:
   preview:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-preview.yml@v0.1.203
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-preview.yml@06b502bd1cc06d2ac2d550a93cbb9b657773dab0
     with:
       apex_domain: adamdaniel.ai
       preview_bucket: adamdaniel-ai-previews
       # Keep unique per site so multiple sites' bots never clobber comments.
       bot_marker: adamdaniel-ai-preview-bot
       # Pin to the SAME ref as the `uses:` pin above so the helper scripts match.
-      platform_ref: v0.1.203
+      platform_ref: 06b502bd1cc06d2ac2d550a93cbb9b657773dab0
     secrets:
-      AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+      # The preview deploy role (bootstrap output PreviewRoleArn), which
+      # pull_request runs may assume and production runs may not. Falls back
+      # to AWS_ROLE_ARN until the site sets AWS_PREVIEW_ROLE_ARN; see
+      # docs/CONSUMER-PROVISIONING.md, "Deploy roles".
+      AWS_ROLE_ARN: ${{ secrets.AWS_PREVIEW_ROLE_ARN || secrets.AWS_ROLE_ARN }}
       PREVIEW_CLOUDFRONT_ID: ${{ secrets.PREVIEW_CLOUDFRONT_ID }}
