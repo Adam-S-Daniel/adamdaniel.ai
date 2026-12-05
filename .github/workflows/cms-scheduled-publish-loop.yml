@@ -36,9 +36,9 @@ permissions:
 
 jobs:
   scheduled-publish-loop:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-scheduled-publish-loop.yml@v0.1.203
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-scheduled-publish-loop.yml@06b502bd1cc06d2ac2d550a93cbb9b657773dab0
     with:
       # Pin to the SAME ref as the `uses:` pin above so the harness matches.
-      platform_ref: v0.1.203
+      platform_ref: 06b502bd1cc06d2ac2d550a93cbb9b657773dab0
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
