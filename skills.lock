@@ -8,7 +8,7 @@
   "sources": [
     {
       "registry": "Adam-S-Daniel/cms-platform",
-      "ref": "8b5fee3d20cfd63ecca137b22de0d60317df5959",
+      "ref": "06b502bd1cc06d2ac2d550a93cbb9b657773dab0",
       "bundles": [
         "cms-platform"
       ],
@@ -28,7 +28,7 @@
     "adam-coding-anywhere/vendor-release-impact-issues": "sha256:7c29bc5f0dc5f34ce510d9a98381d97eb6aa5528e28d903dbd8c304a12b10af1",
     "adam-coding-anywhere/workflow-path-audit": "sha256:0670bcc52f90c9ce2d22bf13acfcaccdc0c7953e5a4fa3406ffe8703611c9f34",
     "cms-platform/admin-config-render": "sha256:c75ff78f5fa9b95b069587240ec02def03307ed08bd1de2cf518cc02ad2312fa",
-    "cms-platform/aws-bootstrap": "sha256:125dd0a42679c948e84a6fdfc49329ae0031083b8249f6d766da828d288e8132",
+    "cms-platform/aws-bootstrap": "sha256:5ed26a19396a40e6966adc4881d7e01dc8fca46a79e044070a31db2dcff70920",
     "cms-platform/browser-testing": "sha256:ee5e8643cb5bd6777d382ff3f90aa1395e87e502b07ad7f41acf9ea2fa7e186c",
     "cms-platform/ci-watcher-loops": "sha256:21353a6351d1f2ab1eb7cbd97bbc76c562b10d850849c47b2f3abd36fca718cd",
     "cms-platform/cms-stuck-pr-triage": "sha256:55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
@@ -36,7 +36,7 @@
     "cms-platform/editorial-label-audit": "sha256:f616283192dacf29124c5e1bf2d3824c5a1763ee42e6a54b9c31a1e9b9a23348",
     "cms-platform/platform-release-and-bump": "sha256:c2707f5671d67bf8528a26cd8ae3195e47c6f48d3725246906c11ba3ac48b4fc",
     "cms-platform/post-failure-comment": "sha256:c4fd98edccd36946b9be3b7d2d0665d35a5291ba1a18ff110e3d0aa025d692d8",
-    "cms-platform/preview-environments": "sha256:d0b86a075f4aa95cdf424d75ebdc842be0b10247f5442831529feeeffab67447",
+    "cms-platform/preview-environments": "sha256:0903a09c117b34229bdf92e0eac28c87a0e60b269041ed9406beb990c4f73e6c",
     "cms-platform/test-canary": "sha256:01f8e865ec9033b44672f2dcbb201d75b8be1f044f308976706144e251e00709"
   },
   "generated_from": "eeeb02f27120c0bd40e80ffe9e1d96000bdc3cea"
