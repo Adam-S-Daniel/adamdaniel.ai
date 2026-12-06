@@ -36,7 +36,7 @@ jobs:
   # NOT `scan`: `scan / scan` is the secrets scan's required context, and a
   # second publisher of that name would be read as it.
   privacy-comment-alert:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/site-privacy-comment-alert.yml@v0.1.204
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/site-privacy-comment-alert.yml@75f44a00bf43c18a708d92e5ec58edba983208d1
     secrets:
       privacy_denylist: ${{ secrets.PRIVACY_DENYLIST }}
       self_alert_app_private_key: ${{ secrets.SELF_ALERT_APP_PRIVATE_KEY }}
