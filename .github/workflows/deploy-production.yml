@@ -36,7 +36,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-production.yml@v0.1.205
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-production.yml@c057a0c61b3fc3bfc408197249ed361e4df7d734
     with:
       apex_domain: adamdaniel.ai
       prod_bucket: adamdaniel-ai-production

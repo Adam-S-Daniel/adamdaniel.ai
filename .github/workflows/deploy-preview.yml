@@ -36,14 +36,14 @@ permissions:
 
 jobs:
   preview:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-preview.yml@v0.1.205
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-preview.yml@c057a0c61b3fc3bfc408197249ed361e4df7d734
     with:
       apex_domain: adamdaniel.ai
       preview_bucket: adamdaniel-ai-previews
       # Keep unique per site so multiple sites' bots never clobber comments.
       bot_marker: adamdaniel-ai-preview-bot
       # Pin to the SAME ref as the `uses:` pin above so the helper scripts match.
-      platform_ref: v0.1.205
+      platform_ref: c057a0c61b3fc3bfc408197249ed361e4df7d734
     secrets:
       # The preview deploy role (bootstrap output PreviewRoleArn), which
       # pull_request runs may assume and production runs may not. Falls back
