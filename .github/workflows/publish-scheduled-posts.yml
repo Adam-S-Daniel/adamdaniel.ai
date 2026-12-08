@@ -26,9 +26,9 @@ permissions:
   id-token: write
 jobs:
   publish:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@v0.1.210
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@02745f740334b09ac1ce74cd56fd17e8c42a249e
     with:
-      platform_ref: v0.1.210
+      platform_ref: 02745f740334b09ac1ce74cd56fd17e8c42a249e
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
       MEDIA_ARCHIVE_CAPTURE_ROLE_ARN: ${{ secrets.MEDIA_ARCHIVE_CAPTURE_ROLE_ARN }}
