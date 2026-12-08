@@ -8,7 +8,7 @@
   "sources": [
     {
       "registry": "Adam-S-Daniel/cms-platform",
-      "ref": "06b502bd1cc06d2ac2d550a93cbb9b657773dab0",
+      "ref": "b773f30024bb62252c2e44ecce2ae25ac8a1fcb4",
       "bundles": [
         "cms-platform"
       ],
@@ -36,8 +36,7 @@
     "cms-platform/editorial-label-audit": "sha256:f616283192dacf29124c5e1bf2d3824c5a1763ee42e6a54b9c31a1e9b9a23348",
     "cms-platform/platform-release-and-bump": "sha256:c2707f5671d67bf8528a26cd8ae3195e47c6f48d3725246906c11ba3ac48b4fc",
     "cms-platform/post-failure-comment": "sha256:c4fd98edccd36946b9be3b7d2d0665d35a5291ba1a18ff110e3d0aa025d692d8",
-    "cms-platform/preview-environments": "sha256:0903a09c117b34229bdf92e0eac28c87a0e60b269041ed9406beb990c4f73e6c",
-    "cms-platform/test-canary": "sha256:01f8e865ec9033b44672f2dcbb201d75b8be1f044f308976706144e251e00709"
+    "cms-platform/preview-environments": "sha256:0903a09c117b34229bdf92e0eac28c87a0e60b269041ed9406beb990c4f73e6c"
   },
   "generated_from": "eeeb02f27120c0bd40e80ffe9e1d96000bdc3cea"
 }
