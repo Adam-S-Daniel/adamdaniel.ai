@@ -1,6 +1,6 @@
 {
   "registry": "Adam-S-Daniel/adam-agentskills",
-  "ref": "eeeb02f27120c0bd40e80ffe9e1d96000bdc3cea",
+  "ref": "4d885e0ca99cb7b58c0910f09f0521ede64fbf99",
   "bundles": [
     "adam-anything-anywhere",
     "adam-coding-anywhere"
@@ -8,7 +8,7 @@
   "sources": [
     {
       "registry": "Adam-S-Daniel/cms-platform",
-      "ref": "b773f30024bb62252c2e44ecce2ae25ac8a1fcb4",
+      "ref": "876acdb3481b72963c7af7245d2ab9a9a46c5710",
       "bundles": [
         "cms-platform"
       ],
@@ -19,7 +19,7 @@
     "adam-anything-anywhere/finding-unknowns": "sha256:de8ba4767b859db1109a6b866de913674f0d876205bd5293a55cdc55600f6a36",
     "adam-anything-anywhere/writing-adrs": "sha256:9dd694d2e39318ec5b3ff763c475a0ea2de3dc4eb1323ca9fdb4bd85fccbdb02",
     "adam-coding-anywhere/ci-job-performance": "sha256:83c331183416eeca814fc5608a93439d29e37d12580e3d32be7330cb3491a48d",
-    "adam-coding-anywhere/disarm-inherited-reach": "sha256:0be479e716d574d8b2ef9868ad9a9d8c4b67413b98d5cf0ae331c79efc511ce2",
+    "adam-coding-anywhere/disarm-inherited-reach": "sha256:eef13eb82d91b145c6c9ff425251352ea43860f4adf92bcf8e70021430ea96d7",
     "adam-coding-anywhere/fan-out-triage": "sha256:fa2be3d544133f9ddbb4f801807365fed66dbf9885650985c5b2e8337cf19af7",
     "adam-coding-anywhere/github-actions-repo-settings": "sha256:b8d280f4811efcb5a95536272263a635299f8665e86ca9295eb94f7a9b5e130a",
     "adam-coding-anywhere/red-ci-adamdaniel-ai": "sha256:5ec63e5f61b3df9b9acb12eeb20d864f63cc283b27635ac9978269f30817b04c",
@@ -29,7 +29,7 @@
     "adam-coding-anywhere/workflow-path-audit": "sha256:0670bcc52f90c9ce2d22bf13acfcaccdc0c7953e5a4fa3406ffe8703611c9f34",
     "cms-platform/admin-config-render": "sha256:c75ff78f5fa9b95b069587240ec02def03307ed08bd1de2cf518cc02ad2312fa",
     "cms-platform/aws-bootstrap": "sha256:5ed26a19396a40e6966adc4881d7e01dc8fca46a79e044070a31db2dcff70920",
-    "cms-platform/browser-testing": "sha256:ee5e8643cb5bd6777d382ff3f90aa1395e87e502b07ad7f41acf9ea2fa7e186c",
+    "cms-platform/browser-testing": "sha256:9eae448d811cec71ce702aa434a10ca57881a43c0a35d210620552dbde377130",
     "cms-platform/ci-watcher-loops": "sha256:21353a6351d1f2ab1eb7cbd97bbc76c562b10d850849c47b2f3abd36fca718cd",
     "cms-platform/cms-stuck-pr-triage": "sha256:55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
     "cms-platform/code-quality": "sha256:8e60d425705fcdf3a6209583cce27116a855ccb8fdb79c80f6966a7856b15abd",
@@ -38,5 +38,5 @@
     "cms-platform/post-failure-comment": "sha256:c4fd98edccd36946b9be3b7d2d0665d35a5291ba1a18ff110e3d0aa025d692d8",
     "cms-platform/preview-environments": "sha256:0903a09c117b34229bdf92e0eac28c87a0e60b269041ed9406beb990c4f73e6c"
   },
-  "generated_from": "eeeb02f27120c0bd40e80ffe9e1d96000bdc3cea"
+  "generated_from": "4d885e0ca99cb7b58c0910f09f0521ede64fbf99"
 }
