@@ -38,7 +38,7 @@ permissions:
 
 jobs:
   audit:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/scheduled-run-health.yml@v0.1.209
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/scheduled-run-health.yml@0f3d0a9fb0b5be83b8046706d137dfcfd5558d08
     with:
-      platform_ref: v0.1.209
+      platform_ref: 0f3d0a9fb0b5be83b8046706d137dfcfd5558d08
       dry_run: ${{ github.event_name == 'workflow_dispatch' && fromJSON(inputs.dry_run) || false }}
