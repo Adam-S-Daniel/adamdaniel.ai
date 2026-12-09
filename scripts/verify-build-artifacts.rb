@@ -852,16 +852,18 @@ favicon_url = config.dig("cms", "favicon_url") if config["cms"].is_a?(Hash)
 end
 
 # --------------------------------------------------------------------------
-section "tools: every tool states its Show on site switch"
-# Decap shows a MISSING boolean as off, so a tool without `published` would be
-# hidden the first time someone saves it in /admin.
+section "tools: every tool states its Hidden switch"
+# Every tool states `published`, the key under the Hidden switch. The platform's
+# `hidden-switch` widget reads a missing key as shown, but the plain boolean this
+# collection used before cms-platform v0.1.213 read it as off and hid the tool on
+# its next save, and an explicit key is what Jekyll reads.
 glob(File.join(ROOT, "_tools", "*.md")).each do |f|
   guard(rel_path(f)) do
     front, = split_front_matter(read(f))
     value = (yaml_load(front, rel_path(f)) || {})["published"]
     check("#{rel_path(f)} states published: true or false",
-          "SHOW ON SITE: #{rel_path(f)} has no `published: true` or `published: false` in its front " \
-          "matter; Decap would show the switch off and the next save would hide the tool") do
+          "HIDDEN SWITCH: #{rel_path(f)} has no `published: true` or `published: false` in its front " \
+          "matter; every tool states the key the Hidden switch writes") do
       [true, false].include?(value)
     end
   end

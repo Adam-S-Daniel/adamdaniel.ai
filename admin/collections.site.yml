@@ -14,13 +14,15 @@
     preview_path: /tools/{{slug}}/
     summary: "{{title}}"
     fields:
-      # Show on site switch (Jekyll's own `published` key): off keeps the tool
-      # out of `site.tools`, so it has no page and no Tools index entry. The
-      # one way to take a tool off the site without deleting it: cms-platform
-      # hides Decap's Unpublish, which re-published what it took down. Every
-      # committed tool states the key, because Decap shows a missing boolean as
-      # off and a later save would then hide a live tool.
-      - { name: published, label: Show on site, widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide this tool without deleting it." }
+      # Hidden switch (the platform's `hidden-switch` widget: Jekyll's own
+      # `published` key, inverted; `default: true` is the stored value, so a new
+      # tool starts shown): on keeps the tool out of `site.tools`, so it has no
+      # page and no Tools index entry. The one way to take a tool off the site
+      # without deleting it: cms-platform hides Decap's Unpublish, which
+      # re-published what it took down. Every committed tool states the key,
+      # as it did when the switch was a plain boolean that showed a missing key
+      # as off.
+      - { name: published, label: Hidden, widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep this tool off the site without deleting it." }
       - { name: title, label: Title, widget: string, required: true }
       - { name: slug, label: URL slug, widget: string, required: true, hint: "Lowercase letters, numbers and dashes only. Becomes /tools/<slug>/.", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and dashes only, for example my-tool (no spaces, capitals or punctuation)."] }
       - { name: description, label: Description, widget: text, required: false, hint: "One-line summary shown on the Tools index and the page header." }

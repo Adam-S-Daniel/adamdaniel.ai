@@ -216,14 +216,14 @@ For the full test strategy — categories, trigger map, per-spec walkthrough,
 known gaps, and the recipe for adding tests when a new content collection
 ships — see [`docs/TESTING.md`](docs/TESTING.md).
 
-## Publish and Show on site
+## Publish and the Hidden switch
 
 Two separate controls decide whether content reaches the live site:
 
 | Control | What it decides | Where it lives |
 | --- | --- | --- |
 | **Publish** (editor toolbar) | Whether a saved *change* goes to the site | Adds `cms/ready` to the entry's pull request; `cms-editorial-workflow.yml` auto-merges it once checks pass. |
-| **Show on site** switch | Whether the *entry*, once published, is rendered at all | The `published` front-matter field. Jekyll leaves `published: false` out of the build. |
+| **Hidden** switch | Whether the *entry*, once published, is kept off the site | The `published` front-matter field, inverted: on writes `published: false`, which Jekyll leaves out of the build. |
 
 Each list in `/admin` marks an entry with at most one status word:
 Draft, Publishing…, Needs attention, Hidden or Scheduled for a date; no
