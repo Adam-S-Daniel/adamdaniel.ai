@@ -1,4 +1,5 @@
 ---
+published: true
 title: Improvement Loop Explorer
 slug: evals
 description: "Git hook checks, skills, and rules for my AI coding agents:

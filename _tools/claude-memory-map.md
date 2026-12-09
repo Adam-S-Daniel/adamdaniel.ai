@@ -1,4 +1,5 @@
 ---
+published: true
 title: Claude Memory Map
 slug: claude-memory-map
 description: An interactive map of what Claude remembers — check the ways you use Claude and watch every memory store, and how it flows, assemble live.
