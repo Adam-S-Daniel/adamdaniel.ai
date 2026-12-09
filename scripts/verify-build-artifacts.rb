@@ -852,6 +852,22 @@ favicon_url = config.dig("cms", "favicon_url") if config["cms"].is_a?(Hash)
 end
 
 # --------------------------------------------------------------------------
+section "tools: every tool states its Show on site switch"
+# Decap shows a MISSING boolean as off, so a tool without `published` would be
+# hidden the first time someone saves it in /admin.
+glob(File.join(ROOT, "_tools", "*.md")).each do |f|
+  guard(rel_path(f)) do
+    front, = split_front_matter(read(f))
+    value = (yaml_load(front, rel_path(f)) || {})["published"]
+    check("#{rel_path(f)} states published: true or false",
+          "SHOW ON SITE: #{rel_path(f)} has no `published: true` or `published: false` in its front " \
+          "matter; Decap would show the switch off and the next save would hide the tool") do
+      [true, false].include?(value)
+    end
+  end
+end
+
+# --------------------------------------------------------------------------
 section "tools: every tool is listed and embeds a vendored app that exists"
 tools_index = read(File.join(SITE, "tools", "index.html")).to_s
 tools_index_links = tags(tools_index, "a").map { |a| norm(site_path(a["href"].to_s)) }

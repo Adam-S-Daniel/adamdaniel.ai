@@ -86,7 +86,8 @@ def page(dir, name, front, body = "Page body.\n")
 end
 
 def tool(dir, name, front, body = "Tool body.\n")
-  yaml = { "title" => "A tool" }.merge(front).map { |k, v| "#{k}: #{v}" }.join("\n")
+  front = { "title" => "A tool", "published" => "true" }.merge(front).compact
+  yaml = front.map { |k, v| "#{k}: #{v}" }.join("\n")
   write(dir, "_tools/#{name}", "---\n#{yaml}\n---\n#{body}")
 end
 
@@ -233,6 +234,12 @@ end
 ok("new tool, featured: true") { |d| tool(d, "t-true.md", { "featured" => "true" }) }
 ok("new tool, featured: false") { |d| tool(d, "t-false.md", { "featured" => "false" }) }
 ok("new tool, no featured: key (must be LISTED on /tools/)") { |d| tool(d, "t-absent.md", {}) }
+ok("a hidden tool (published: false) is neither built nor listed") do |d|
+  tool(d, "t-hidden.md", { "published" => "false" })
+end
+bad("a tool that does not state its Show on site switch", /SHOW ON SITE: _tools\/t-nokey\.md/) do |d|
+  tool(d, "t-nokey.md", { "published" => nil })
+end
 ok("tool with an embedded vendored app (iframe)") do |d|
   write(d, "assets/tools/demo/index.html", "<!doctype html><title>Demo</title><p>demo</p>\n")
   tool(d, "demo.md", { "embed_src" => "/assets/tools/demo/" })

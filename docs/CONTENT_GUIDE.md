@@ -62,26 +62,24 @@ guided tour:
 
 ### Publishing controls
 
-The two fields decide *when* the post goes live:
+Two fields decide whether and when the post is on the site:
 
-- **Published** (toggle):
-  - **OFF** — the post is a draft. Jekyll excludes it from the build, so
-    it won't appear on the site. The file is still committed.
-  - **ON** — goes live on the next deploy (≈ 1–2 min after merge).
-- **Publish Date** (datetime, optional):
-  - Set a future UTC timestamp to schedule a publish. The
-    `publish-scheduled-posts` workflow runs hourly, finds drafts whose
-    publish date has passed, and flips **Published** to ON for you.
-  - **Only honoured when Published is OFF.** If Published is ON, the
-    post goes live immediately and this field is ignored.
+- **Show on site** (switch, first in the form):
+  - **On** — the post appears on the site once you publish.
+  - **Off** — the post stays in the repository but is left out of the
+    build. Use this to take a post down without deleting it.
+- **Publish Date** (optional):
+  - Leave **Show on site** off and set a future date to schedule the
+    post. The `publish-scheduled-posts` workflow runs daily at 14:00 UTC
+    (9 or 10 AM Eastern), finds posts whose date has passed, and turns
+    **Show on site** on for you.
+  - Ignored while **Show on site** is on: the post is already showing.
 
-So:
-
-| Published | Publish Date | Result |
+| Show on site | Publish Date | Result once published |
 | --- | --- | --- |
-| OFF | (blank) | Permanent draft — manually publish later |
-| OFF | future timestamp | Auto-publish at that time |
-| ON | (anything) | Live on next deploy |
+| Off | (blank) | Hidden until you turn the switch on |
+| Off | future date | Scheduled: appears on that date |
+| On | (anything) | On the site within about a minute |
 
 The **Reading Time** that appears on each post is calculated automatically
 at build time from word count — there's nothing for you to set.
@@ -110,50 +108,40 @@ The body field's hint reminds you of these URLs while you write.
 
 ## 5. Save → review → publish
 
-### Status vs. Published — they gate two different things
+### Save, then Publish
 
-The Decap toolbar shows a **Status** dropdown (Draft / In Review / Ready)
-and the post form has a **Published** toggle field. They look similar.
-They aren't.
+Every change takes two steps, and the editor bar under the toolbar says
+which one is next:
 
-| Dimension | What it controls | Where it lives |
+1. **Save** keeps your change as a draft. Nothing on the site changes.
+2. **Publish** sends the draft to the site. It goes live once the
+   checks pass, usually within a few minutes.
+
+The **Show on site** switch is separate: it says whether the entry
+should be on the site at all once it is published. To take something
+down, turn the switch off, Save, and Publish.
+
+### What the status words mean
+
+Every list in `/admin` (posts, pages, tools, search results) marks
+each entry with at most one word. An entry with no word is on the site.
+
+| Word | Meaning | What to do |
 | --- | --- | --- |
-| **Status** (Draft / In Review / Ready) | Whether the *PR* gets merged into its base branch | Decap's editorial workflow — translates to the `cms/draft` / `cms/ready` PR labels in `cms-editorial-workflow.yml`. Auto-merge fires on `cms/ready`. |
-| **Published** toggle | Whether the *post*, once on its base branch, is rendered on the live site | A custom front-matter field. Jekyll filters `published: false` out of `site.posts` at build time. |
+| **Draft** | Saved, not published yet | Open it and click Publish |
+| **Publishing…** | On its way to the site | Nothing; it takes a few minutes |
+| **Needs attention** | Something stopped the publish | Open it; the bar says what and who to ask |
+| **Hidden** | **Show on site** is off, so it is not on the site | Turn the switch on, Save, Publish |
+| **Scheduled for &lt;date&gt;** | **Show on site** is off and a Publish Date is set | Nothing; it appears on that date |
 
-Mental model:
+#### Editing on a preview branch
 
-- **Status** = "is this *change* ready?"
-- **Published** = "should this *post* be visible right now?"
-
-A summary version of this table lives in [`README.md`](../README.md);
-the cases below are the editor-facing detail.
-
-#### Editing on `main` (the normal case)
-
-When you edit a post via `/admin/` on the production site
-(`adamdaniel.ai/admin/`), Decap creates a `cms/<collection>/<slug>`
-branch off `main` and opens a PR back into `main`.
-
-| Status | Published | Result |
-| --- | --- | --- |
-| Draft / In Review | OFF or ON | PR open against `main`, not merged. Nothing on the live site. |
-| Ready | OFF | PR auto-merges into `main`. Post sits in the repo on `main` but **stays hidden** on the live site. |
-| Ready | ON | PR auto-merges into `main`. Post goes live on the next deploy (~1 min). |
-| Ready | OFF + Publish Date set | PR auto-merges into `main`. Post stays hidden until the daily 14:00 UTC cron flips Published=ON when the date arrives. Hands-off scheduled publishing. |
-
-#### Editing on a preview branch (e.g. PR #48 = `restore-decap-cms`)
-
-When you edit a post via the **preview admin** at
+When you edit through a **preview admin** at
 `preview-pr<N>.adamdaniel.ai/admin/`, the deploy-preview workflow has
-patched `backend.branch` to point at that PR's head ref (e.g.
-`restore-decap-cms`). So Decap creates `cms/<collection>/<slug>` off
-`restore-decap-cms` and PRs into `restore-decap-cms` — **not** `main`.
-
-| Status | Published | Result |
-| --- | --- | --- |
-| Draft / In Review | OFF or ON | PR open against the preview branch. Visible only on `preview-pr<N>`. |
-| Ready | OFF or ON | PR auto-merges into the preview branch. The change shows up on `preview-pr<N>.adamdaniel.ai` once the preview redeploys (~1 min). **Does not affect production.** |
+pointed Decap at that pull request's branch, so Publish sends your
+change to that preview, not to `adamdaniel.ai`. The change shows up on
+`preview-pr<N>.adamdaniel.ai` once the preview redeploys (about a
+minute). **It does not affect production.**
 
 Important: **content edits made on a preview branch are not meant to
 flow to production.** They exist to demonstrate / test the preview's
@@ -181,9 +169,9 @@ glance that you're editing on a preview.
    noise. PRs that touch a layout, template, stylesheet, or the admin
    shell still trigger the regression video and the
    `/admin/reviews/` dashboard review.
-5. Once you (or another reviewer) change the label from `cms/draft` to
-   `cms/ready`, auto-merge enables. As soon as all checks pass, the PR
-   merges and the production deploy fires.
+5. **Publish** labels the PR `cms/ready`, which turns on auto-merge. As
+   soon as all checks pass, the PR merges and the production deploy
+   fires.
 
 In the meantime, you can keep editing. Each Save updates the same PR.
 
@@ -222,7 +210,7 @@ For one-off static pages outside the blog/projects flow. Click
   which you finish (e.g. `/pages/colophon/`) or replace (the About page lives at `/about/`). Must start and end with
   a slash. **Don't change this on an existing page** — that breaks
   inbound links.
-- **Published** — same gate as posts; OFF means the page is a draft.
+- **Show on site** — same switch as posts; off keeps the page off the site.
 - **Content** — the page body in Markdown.
 
 About Me and Contact already exist as page entries — open either to
@@ -257,8 +245,8 @@ Browsing or re-using a previously uploaded image:
 | --- | --- | --- |
 | "Login with GitHub" loops back to the login screen | Browser blocked third-party cookies for the OAuth proxy | Allow cookies for `*.execute-api.us-east-1.amazonaws.com`, or use a different browser |
 | `+ Create` button missing on a folder collection | Either you're not signed in (Decap hides write affordances when there's no GitHub token), or someone removed `create: true` / `delete: true` from `admin/config.yml` | Sign out and back in; verify the config has both flags explicitly set |
-| Saved a post but it's not on the live site | **Published** toggle is OFF (draft), or the PR hasn't been approved yet (editorial workflow) | Either flip Published to ON, or finish the review flow: change the PR label from `cms/draft` to `cms/ready` and approve the visual regression in the dashboard |
-| Scheduled post never went live | **Published** is ON (so the date is ignored), or the publish date is in the future, or the daily cron hasn't run yet (runs at 14:00 UTC = 9–10am ET) | Confirm Published is OFF and the timestamp is in the past UTC |
+| Saved a post but it's not on the live site | It is saved but not published (the list says **Draft**), or **Show on site** is off (the list says **Hidden**) | Open it and click Publish; for Hidden, turn **Show on site** on, Save, and Publish. If the list says **Needs attention**, the editor bar says what stopped it |
+| Scheduled post never went live | **Show on site** is on (so the date is ignored), or the publish date is in the future, or the daily cron hasn't run yet (runs at 14:00 UTC = 9–10am ET) | Confirm Show on site is off and the date has passed |
 | `/preview/` tab isn't updating | The two tabs aren't on the same origin | Open the preview from `https://adamdaniel.ai/preview/...` (or the same `preview-pr<N>` host you logged into the CMS on), not localhost or a different subdomain |
 | Tag pill on a post doesn't link to a styled page | Either the tag is brand-new (auto-generated archive pages have an empty description) or there's a typo | Add a `_tags/<slug>.md` entry in the Tags collection if you want a description; otherwise the page works as-is |
 | Reviews dashboard hangs on "Completing authorisation…" | Old version of `admin/reviews/index.html` that doesn't echo back the OAuth handshake | Hard-refresh the dashboard tab; the fix landed in commit `50779fd` |
@@ -322,7 +310,7 @@ You don't need this to use the CMS, but for context:
   visual-regression video is generated only for PRs that touch
   templates / layouts / styling / the admin shell — pure content edits
   skip it (the pixel diff is intentional, so the video adds no signal).
-- Changing the label to `cms/ready` enables auto-merge.
+- **Publish** adds the `cms/ready` label, which enables auto-merge.
 - When required checks pass (`e2e` + the always-fire jobs), the PR
   squash-merges to `main` with the title `publish: <PR title>`. The
   `visual-regression / approve-regression` review only gates merge
@@ -331,7 +319,7 @@ You don't need this to use the CMS, but for context:
   Jekyll, syncs to S3, and invalidates CloudFront. Post is live within
   ~1–2 minutes of merge.
 
-The only manual step in this entire pipeline (after you've written and
-saved your content) is changing the label from `cms/draft` to
-`cms/ready` and approving the visual regression in the Reviews
-dashboard.
+The only manual steps in this entire pipeline (after you've written and
+saved your content) are clicking **Publish** and, when the change
+touches templates or styling, approving the visual regression in the
+Reviews dashboard.
