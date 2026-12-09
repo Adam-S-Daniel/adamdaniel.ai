@@ -2,6 +2,7 @@
 # Maintained by the source repo's site-sync/site-preview workflows
 # (github.com/Adam-S-Daniel/skills-evals): don't hand-edit.
 repo: Adam-S-Daniel/skills-evals
-ref: main
-commit: e2868e7d4af9d44b5401668a9f11dcfa65365074
-source_committed_at: 2026-12-08T21:31:49-05:00
+ref: pr-1281
+commit: 5968be09a068267ab8ae4bfc6171b3f369e7c49a
+source_committed_at: 2026-12-09T03:56:50Z
+source_pr: 1281
