@@ -22,11 +22,11 @@ permissions:
 
 jobs:
   parity:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/parity-preview.yml@v0.1.213
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/parity-preview.yml@7ad60906991fe8283a970b8548a1fbe6c9391b8b
     with:
       pr_number: ${{ github.event.pull_request.number }}
       base_ref: ${{ github.base_ref }}
       apex: adamdaniel.ai
-      platform_ref: v0.1.213
+      platform_ref: 7ad60906991fe8283a970b8548a1fbe6c9391b8b
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
