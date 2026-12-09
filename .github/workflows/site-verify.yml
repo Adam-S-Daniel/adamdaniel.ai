@@ -31,4 +31,4 @@ jobs:
   # The job name is the first half of the published context —
   # `site-verify / site-verify` — so it must stay `site-verify`.
   site-verify:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/site-verify.yml@v0.1.212
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/site-verify.yml@45dfa0486fb99fd2f9eb08d20b920d4918e40daa
