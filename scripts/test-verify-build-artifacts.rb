@@ -237,7 +237,7 @@ ok("new tool, no featured: key (must be LISTED on /tools/)") { |d| tool(d, "t-ab
 ok("a hidden tool (published: false) is neither built nor listed") do |d|
   tool(d, "t-hidden.md", { "published" => "false" })
 end
-bad("a tool that does not state its Show on site switch", /SHOW ON SITE: _tools\/t-nokey\.md/) do |d|
+bad("a tool that does not state its Hidden switch", /HIDDEN SWITCH: _tools\/t-nokey\.md/) do |d|
   tool(d, "t-nokey.md", { "published" => nil })
 end
 ok("tool with an embedded vendored app (iframe)") do |d|

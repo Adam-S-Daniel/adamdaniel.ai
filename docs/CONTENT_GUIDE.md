@@ -64,22 +64,28 @@ guided tour:
 
 Two fields decide whether and when the post is on the site:
 
-- **Show on site** (switch, first in the form):
-  - **On** — the post appears on the site once you publish.
-  - **Off** — the post stays in the repository but is left out of the
+- **Hidden** (switch, first in the form):
+  - **Off** (the default) — the post appears on the site once you
+    publish.
+  - **On** — the post stays in the repository but is left out of the
     build. Use this to take a post down without deleting it.
-- **Publish Date** (optional):
-  - Leave **Show on site** off and set a future date to schedule the
-    post. The `publish-scheduled-posts` workflow runs daily at 14:00 UTC
-    (9 or 10 AM Eastern), finds posts whose date has passed, and turns
-    **Show on site** on for you.
-  - Ignored while **Show on site** is on: the post is already showing.
+- **Publish Date** (optional, just below **Date**):
+  - Set a future date to schedule the post. **Hidden** turns on by
+    itself until then. The `publish-scheduled-posts` workflow runs daily
+    at 14:00 UTC (9 or 10 AM Eastern), finds posts whose date has
+    passed, turns **Hidden** off, makes the Publish Date the post's
+    **Date** (so it shows the day it went live) and clears the Publish
+    Date. Clear the date again, or move it into the past, before you
+    touch the switch or save, and **Hidden** turns back off.
+  - Turning **Hidden** off clears the Publish Date: the post shows as
+    soon as you publish. A date already in the past is cleared when you
+    save a post that is not hidden.
 
-| Show on site | Publish Date | Result once published |
+| Hidden | Publish Date | Result once published |
 | --- | --- | --- |
-| Off | (blank) | Hidden until you turn the switch on |
-| Off | future date | Scheduled: appears on that date |
-| On | (anything) | On the site within about a minute |
+| Off | (blank) | On the site within about a minute |
+| On | (blank) | Hidden until you turn the switch off |
+| On | future date | Scheduled: appears on that date |
 
 The **Reading Time** that appears on each post is calculated automatically
 at build time from word count — there's nothing for you to set.
@@ -117,9 +123,9 @@ which one is next:
 2. **Publish** sends the draft to the site. It goes live once the
    checks pass, usually within a few minutes.
 
-The **Show on site** switch is separate: it says whether the entry
-should be on the site at all once it is published. To take something
-down, turn the switch off, Save, and Publish.
+The **Hidden** switch is separate: it keeps an entry off the site even
+once it is published. To take something down, turn **Hidden** on, Save,
+and Publish.
 
 ### What the status words mean
 
@@ -131,8 +137,8 @@ each entry with at most one word. An entry with no word is on the site.
 | **Draft** | Saved, not published yet | Open it and click Publish |
 | **Publishing…** | On its way to the site | Nothing; it takes a few minutes |
 | **Needs attention** | Something stopped the publish | Open it; the bar says what and who to ask |
-| **Hidden** | **Show on site** is off, so it is not on the site | Turn the switch on, Save, Publish |
-| **Scheduled for &lt;date&gt;** | **Show on site** is off and a Publish Date is set | Nothing; it appears on that date |
+| **Hidden** | The **Hidden** switch is on, so it is not on the site | Turn **Hidden** off, Save, Publish |
+| **Scheduled for &lt;date&gt;** | **Hidden** is on and a Publish Date is set | Nothing; it appears on that date |
 
 #### Editing on a preview branch
 
@@ -205,12 +211,13 @@ Same Save-to-PR flow as posts.
 For one-off static pages outside the blog/projects flow. Click
 **Pages → New Page** to create one. Fields:
 
+- **Hidden** — same switch as posts, first in the form; on keeps the
+  page off the site.
 - **Title** — the heading and browser tab title.
 - **Permalink** — the URL the page lives at. Defaults to `/pages/`,
   which you finish (e.g. `/pages/colophon/`) or replace (the About page lives at `/about/`). Must start and end with
   a slash. **Don't change this on an existing page** — that breaks
   inbound links.
-- **Show on site** — same switch as posts; off keeps the page off the site.
 - **Content** — the page body in Markdown.
 
 About Me and Contact already exist as page entries — open either to
@@ -245,8 +252,8 @@ Browsing or re-using a previously uploaded image:
 | --- | --- | --- |
 | "Login with GitHub" loops back to the login screen | Browser blocked third-party cookies for the OAuth proxy | Allow cookies for `*.execute-api.us-east-1.amazonaws.com`, or use a different browser |
 | `+ Create` button missing on a folder collection | Either you're not signed in (Decap hides write affordances when there's no GitHub token), or someone removed `create: true` / `delete: true` from `admin/config.yml` | Sign out and back in; verify the config has both flags explicitly set |
-| Saved a post but it's not on the live site | It is saved but not published (the list says **Draft**), or **Show on site** is off (the list says **Hidden**) | Open it and click Publish; for Hidden, turn **Show on site** on, Save, and Publish. If the list says **Needs attention**, the editor bar says what stopped it |
-| Scheduled post never went live | **Show on site** is on (so the date is ignored), or the publish date is in the future, or the daily cron hasn't run yet (runs at 14:00 UTC = 9–10am ET) | Confirm Show on site is off and the date has passed |
+| Saved a post but it's not on the live site | It is saved but not published (the list says **Draft**), or **Hidden** is on (the list says **Hidden**) | Open it and click Publish; for Hidden, turn the **Hidden** switch off, Save, and Publish. If the list says **Needs attention**, the editor bar says what stopped it |
+| Scheduled post never went live | The publish date is still in the future, or the daily job hasn't run since it passed (runs at 14:00 UTC = 9–10am ET), or the post was never published (the list says **Draft**) | Publish it if it says Draft; otherwise wait for the next daily run |
 | `/preview/` tab isn't updating | The two tabs aren't on the same origin | Open the preview from `https://adamdaniel.ai/preview/...` (or the same `preview-pr<N>` host you logged into the CMS on), not localhost or a different subdomain |
 | Tag pill on a post doesn't link to a styled page | Either the tag is brand-new (auto-generated archive pages have an empty description) or there's a typo | Add a `_tags/<slug>.md` entry in the Tags collection if you want a description; otherwise the page works as-is |
 | Reviews dashboard hangs on "Completing authorisation…" | Old version of `admin/reviews/index.html` that doesn't echo back the OAuth handshake | Hard-refresh the dashboard tab; the fix landed in commit `50779fd` |
