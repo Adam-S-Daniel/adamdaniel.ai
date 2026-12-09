@@ -216,25 +216,19 @@ For the full test strategy — categories, trigger map, per-spec walkthrough,
 known gaps, and the recipe for adding tests when a new content collection
 ships — see [`docs/TESTING.md`](docs/TESTING.md).
 
-## Status vs. Published
+## Publish and Show on site
 
-When editing posts via the CMS, **two independent dimensions** decide
-whether content reaches the live site. They look similar in the UI
-but gate two different things:
+Two separate controls decide whether content reaches the live site:
 
-| Dimension | What it controls | Where it lives |
+| Control | What it decides | Where it lives |
 | --- | --- | --- |
-| **Status** (Draft / In Review / Ready) | Whether the *PR* gets merged into its base branch | Decap's editorial workflow — translates to `cms/draft` / `cms/ready` PR labels in `cms-editorial-workflow.yml`. Auto-merge fires on `cms/ready`. |
-| **Published** toggle | Whether the *post*, once on its base branch, is rendered on the live site | Custom front-matter field. Jekyll filters `published: false` out of `site.posts` at build time. |
+| **Publish** (editor toolbar) | Whether a saved *change* goes to the site | Adds `cms/ready` to the entry's pull request; `cms-editorial-workflow.yml` auto-merges it once checks pass. |
+| **Show on site** switch | Whether the *entry*, once published, is rendered at all | The `published` front-matter field. Jekyll leaves `published: false` out of the build. |
 
-> **Status** = "is this *change* ready?"
-> **Published** = "should this *post* be visible right now?"
-
-**Editor-facing detail:** see
-[`docs/CONTENT_GUIDE.md` § Status vs. Published](docs/CONTENT_GUIDE.md#status-vs-published--they-gate-two-different-things)
-for the full matrix, including what changes when editing on a preview
-branch (`preview-pr<N>.adamdaniel.ai`) instead of production
-(`adamdaniel.ai`).
+Each list in `/admin` marks an entry with at most one status word:
+Draft, Publishing…, Needs attention, Hidden or Scheduled for a date; no
+word means it is on the site. **Editor-facing detail:** see
+[`docs/CONTENT_GUIDE.md` § What the status words mean](docs/CONTENT_GUIDE.md#what-the-status-words-mean).
 
 ## Branches
 
