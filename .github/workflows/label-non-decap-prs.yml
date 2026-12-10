@@ -42,8 +42,8 @@ permissions:
 
 jobs:
   label-non-decap:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/label-non-decap-prs.yml@v0.1.214
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/label-non-decap-prs.yml@d9b94842a2bf88cbebd6db6b6d8b0af38e6effda
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
       # Pin to the SAME ref as the `uses:` pin above so the module matches.
-      platform_ref: v0.1.214
+      platform_ref: d9b94842a2bf88cbebd6db6b6d8b0af38e6effda
