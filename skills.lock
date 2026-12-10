@@ -8,7 +8,7 @@
   "sources": [
     {
       "registry": "Adam-S-Daniel/cms-platform",
-      "ref": "876acdb3481b72963c7af7245d2ab9a9a46c5710",
+      "ref": "1c076d6fe6ba1b933f287e7b2560dc185ae85567",
       "bundles": [
         "cms-platform"
       ],
@@ -29,16 +29,16 @@
     "adam-coding-anywhere/skills-doctor": "sha256:ec87d6bfa64268bca0231d55ebf892d8daecd62250c40af2784de1e79f821b24",
     "adam-coding-anywhere/vendor-release-impact-issues": "sha256:7c29bc5f0dc5f34ce510d9a98381d97eb6aa5528e28d903dbd8c304a12b10af1",
     "adam-coding-anywhere/workflow-path-audit": "sha256:5a382854b1931ea165ffe920589d04ae89b66c72a642f10151f774ccd23aac73",
-    "cms-platform/admin-config-render": "sha256:c75ff78f5fa9b95b069587240ec02def03307ed08bd1de2cf518cc02ad2312fa",
+    "cms-platform/admin-config-render": "sha256:aeaed72e1376a249a11be21b222ab35611c8708076e4087848cdf4d68ebbdfea",
     "cms-platform/aws-bootstrap": "sha256:5ed26a19396a40e6966adc4881d7e01dc8fca46a79e044070a31db2dcff70920",
-    "cms-platform/browser-testing": "sha256:9eae448d811cec71ce702aa434a10ca57881a43c0a35d210620552dbde377130",
-    "cms-platform/ci-watcher-loops": "sha256:21353a6351d1f2ab1eb7cbd97bbc76c562b10d850849c47b2f3abd36fca718cd",
-    "cms-platform/cms-stuck-pr-triage": "sha256:55e2aa20a879d06041551c5fd8198817eae6a0b5f92f10adc5ac7fece6f0b990",
-    "cms-platform/code-quality": "sha256:8e60d425705fcdf3a6209583cce27116a855ccb8fdb79c80f6966a7856b15abd",
-    "cms-platform/editorial-label-audit": "sha256:f616283192dacf29124c5e1bf2d3824c5a1763ee42e6a54b9c31a1e9b9a23348",
-    "cms-platform/platform-release-and-bump": "sha256:c2707f5671d67bf8528a26cd8ae3195e47c6f48d3725246906c11ba3ac48b4fc",
+    "cms-platform/browser-testing": "sha256:b4bd29b37750b290a51648a6a561e9e2bc11662d9f85e2833f875086df2dfbc4",
+    "cms-platform/ci-watcher-loops": "sha256:caf67b1c6db20d2d68b8286cbd83e7fd21686f37bc94ce79539adf3e9424bd5e",
+    "cms-platform/cms-stuck-pr-triage": "sha256:a9150391b8ae5d26cc9725793b35a9df7fd45c045259c6ad1c59eeaa5aa3806d",
+    "cms-platform/code-quality": "sha256:81140c2d62f08a6887c4370848e52b18ef42ebe2f0dbe59844b8f14fa22782eb",
+    "cms-platform/editorial-label-audit": "sha256:b97df47d7399768926ce418fbc75803c2dd9fabfd6e8b4931d73e8c0b6a643d2",
+    "cms-platform/platform-release-and-bump": "sha256:32d09079f737fecc66e2cfbcd5db39a677c49e5125c8369a32040d9128fcfff6",
     "cms-platform/post-failure-comment": "sha256:c4fd98edccd36946b9be3b7d2d0665d35a5291ba1a18ff110e3d0aa025d692d8",
-    "cms-platform/preview-environments": "sha256:0903a09c117b34229bdf92e0eac28c87a0e60b269041ed9406beb990c4f73e6c"
+    "cms-platform/preview-environments": "sha256:91521ccd8308140b818a726c4a9cd8070cf14b8b4061bd99badf6e8ec3a3003d"
   },
   "generated_from": "30bd7f530b500ed86c3fe14a030503b9ef98305b"
 }
