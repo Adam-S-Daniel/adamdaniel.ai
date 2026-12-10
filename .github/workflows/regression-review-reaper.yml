@@ -30,6 +30,6 @@ jobs:
     # Decap/editorial flow, the only PRs that reach the regression-review gate)
     # run. The reusable also no-ops on an empty PAT as a backstop.
     if: github.event.pull_request.head.repo.full_name == github.repository
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/regression-review-reaper.yml@v0.1.215
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/regression-review-reaper.yml@1c076d6fe6ba1b933f287e7b2560dc185ae85567
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
