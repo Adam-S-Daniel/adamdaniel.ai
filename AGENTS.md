@@ -38,7 +38,7 @@ Personal website and blog for Adam Daniel (Freelance AI Engineer). Jekyll static
 
 - **Red-green TDD.** Write a failing test first, then make it pass, then refactor. Always follow this cycle.
 - **Never bypass the UI in a UI test.** A spec that exists to validate what an editor's click does — Decap admin, the deploy-status pill, the publish-via-auto-merge shim from the editor's POV — MUST go through the real UI; calling the underlying API instead (`page.evaluate(fetch(...))` against the GitHub API, the shim's `__callMerge`, peeking at workflow runs / PR state rather than waiting for the user-visible signal) defeats the test's purpose and lets a broken UI silently regress. The real-network specs (`cms-publish-loop*`, `cms-delete-published`) cover the Decap-UI-driven chain end-to-end and must keep doing so; route-mocked `publish-via-auto-merge-browser.spec.js` is the one carve-out, because the shim's internal contract is its whole reason for existing.
-- **No back doors in the spec body — setup/cleanup MAY use the GitHub API for fixture LIFECYCLE.** The spec's own forward (and, where applicable, backward) leg must drive the real Decap chain — Save → Status:Ready / `cms/ready` → auto-merge → deploy — but seeding or reaping a fixture (`cms-fixture-pr.js`'s `seedFixtureViaPr` / `removeFixtureViaPr`, and the existence-only `afterAll` delete of an ephemeral post) is harness hygiene, not the behaviour under test. → read `docs/TESTING.md` § "Test-Driven Design and the UI-test boundary" before adding an API call to a spec.
+- **No back doors in the spec body — setup/cleanup MAY use the GitHub API for fixture LIFECYCLE.** The spec's own forward (and, where applicable, backward) leg must drive the real Decap chain — Save → Status:Ready / `cms/ready` → auto-merge → deploy — but seeding or reaping a fixture (`cms-fixture-pr.js`'s `seedFixtureViaPr` / `removeFixtureViaPr`, and the existence-only `afterAll` delete of an ephemeral post) is harness hygiene, not the behavior under test. → read `docs/TESTING.md` § "Test-Driven Design and the UI-test boundary" before adding an API call to a spec.
 
 ## Architecture
 
@@ -85,7 +85,8 @@ locally.** This repo vendors no Node toolchain — there is no root `package.jso
 run Playwright FROM there with `SITE_ROOT` pointing at this repo.
 `scripts/setup-test-environment.sh` does not do that checkout — it installs apt
 packages and the Gemfile gems, plus the harness install + browser download once
-`.cms-platform/` exists.
+`.cms-platform/` exists. It calls `sudo`, so per the rule above, hand it to the
+user to run in their own terminal.
 
 ```bash
 # Local dev
@@ -209,7 +210,7 @@ Every Playwright-running workflow forwards its captured log to a shared, gitleak
 
 ## Recursion gate composite action
 
-The three real-prod loop workflows can re-trigger themselves (their own canary-merge push matches their own `paths:` filter); a shared `recursion-gate` composite decides per-event whether the heavy loop job actually runs, replacing a commit-message-prefix guard that was structurally unreliable. → read `docs/WORKFLOWS.md` before touching loop trigger logic or adding a new self-triggering workflow; see also the **ci-watcher-loops** skill.
+The three real-prod loop workflows can re-trigger themselves (their own canary-merge push matches their own `paths:` filter); a shared `recursion-gate` composite decides per-event whether the heavy loop job actually runs. → read `docs/WORKFLOWS.md` before touching loop trigger logic or adding a new self-triggering workflow; see also the **ci-watcher-loops** skill.
 
 ## Loop-aware required checks and byte-preserving harness baselines
 
@@ -230,8 +231,7 @@ Six lint-locked flakiness classes — future-dated fixture builds, test-fixture 
 
 **This consumer vendors no platform skills — do NOT re-vendor them.**
 cms-platform publishes its `skills/` as the federated **`cms-platform` bundle**
-in the `agentskills` marketplace (why the byte-for-byte mirror under
-`.claude/skills/` is gone: `docs/SKILLS.md`). (The gem is NOT the skills
+in the `agentskills` marketplace (`docs/SKILLS.md`). (The gem is NOT the skills
 channel — it ships the `/admin` machinery.) Ephemeral
 sessions get skills from the committed **`skills.lock`** via the
 `skills-bootstrap` SessionStart hook in `.claude/hooks/` — two registries pinned
@@ -259,8 +259,8 @@ it maps every "see also the **X** skill" pointer here to the bundle that ships i
   instant-green `e2e-stub.yml`, whose positive `paths:` byte-mirrors the real
   caller's `paths-ignore:`, so a mixed PR fires **both**. Branch protection keys
   on the context NAME, not on which workflow produced it, so the stub can
-  satisfy the context before the real run's check-run exists (the merge this
-  once let through is recorded in `docs/CI-INVARIANTS.md`).
+  satisfy the context before the real run's check-run exists
+  (`docs/CI-INVARIANTS.md`).
 - **So: when a mixed PR merges, watch the real run to completion**
   (`gh run watch <run-id>`) and fix forward on `main` if it goes red — don't walk
   away on the merge notification. → `docs/CI-INVARIANTS.md` § "A green

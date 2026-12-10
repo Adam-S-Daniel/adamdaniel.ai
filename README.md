@@ -296,8 +296,8 @@ Folders grouped by purpose. Anything not listed is incidental.
 | --- | --- |
 | `infrastructure/bootstrap/` | One-time AWS setup (CloudFormation templates, deploy scripts). |
 | `oauth-proxy/` | Delegating `deploy.sh` for the GitHub OAuth proxy (Lambda + API Gateway). The Lambda + template are owned upstream by cms-platform; the wrapper deploys them at `platform_ref`. |
-| `.github/workflows/` | CI/CD — 31 workflow files today; see [`AGENTS.md` § Salient paths per workflow](AGENTS.md#salient-paths-per-workflow) for the full, current per-workflow table rather than duplicating a second (and quickly stale) list here. |
-| `scripts/` | Build-time helpers (`setup-test-environment.sh`, `write-commit-json.sh`, `live-admin-smoke.js`) plus the platform-delivered pre-commit guards (`secrets-scan.sh`, `lint-staged.sh`, `setup-hooks.sh`). |
+| `.github/workflows/` | CI/CD: thin callers of the cms-platform reusables; see [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md) for what each one does. |
+| `scripts/` | Build-time helpers (`setup-test-environment.sh`, build-artifact verifiers, icon generators) plus the platform-delivered pre-commit guards (`secrets-scan.sh`, `lint-staged.sh`, `setup-hooks.sh`). |
 | `docs/` | Long-form documentation: [`CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md), [`TESTING.md`](docs/TESTING.md). |
 
 ## Branching Strategy (visual)
