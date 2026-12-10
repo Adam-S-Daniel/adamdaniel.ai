@@ -85,7 +85,8 @@ locally.** This repo vendors no Node toolchain — there is no root `package.jso
 run Playwright FROM there with `SITE_ROOT` pointing at this repo.
 `scripts/setup-test-environment.sh` does not do that checkout — it installs apt
 packages and the Gemfile gems, plus the harness install + browser download once
-`.cms-platform/` exists.
+`.cms-platform/` exists. It calls `sudo`, so per the rule above, hand it to the
+user to run in their own terminal.
 
 ```bash
 # Local dev
@@ -209,7 +210,7 @@ Every Playwright-running workflow forwards its captured log to a shared, gitleak
 
 ## Recursion gate composite action
 
-The three real-prod loop workflows can re-trigger themselves (their own canary-merge push matches their own `paths:` filter); a shared `recursion-gate` composite decides per-event whether the heavy loop job actually runs, replacing a commit-message-prefix guard that was structurally unreliable. → read `docs/WORKFLOWS.md` before touching loop trigger logic or adding a new self-triggering workflow; see also the **ci-watcher-loops** skill.
+The three real-prod loop workflows can re-trigger themselves (their own canary-merge push matches their own `paths:` filter); a shared `recursion-gate` composite decides per-event whether the heavy loop job actually runs. → read `docs/WORKFLOWS.md` before touching loop trigger logic or adding a new self-triggering workflow; see also the **ci-watcher-loops** skill.
 
 ## Loop-aware required checks and byte-preserving harness baselines
 
@@ -230,8 +231,7 @@ Six lint-locked flakiness classes — future-dated fixture builds, test-fixture 
 
 **This consumer vendors no platform skills — do NOT re-vendor them.**
 cms-platform publishes its `skills/` as the federated **`cms-platform` bundle**
-in the `agentskills` marketplace (why the byte-for-byte mirror under
-`.claude/skills/` is gone: `docs/SKILLS.md`). (The gem is NOT the skills
+in the `agentskills` marketplace (`docs/SKILLS.md`). (The gem is NOT the skills
 channel — it ships the `/admin` machinery.) Ephemeral
 sessions get skills from the committed **`skills.lock`** via the
 `skills-bootstrap` SessionStart hook in `.claude/hooks/` — two registries pinned
@@ -259,8 +259,8 @@ it maps every "see also the **X** skill" pointer here to the bundle that ships i
   instant-green `e2e-stub.yml`, whose positive `paths:` byte-mirrors the real
   caller's `paths-ignore:`, so a mixed PR fires **both**. Branch protection keys
   on the context NAME, not on which workflow produced it, so the stub can
-  satisfy the context before the real run's check-run exists (the merge this
-  once let through is recorded in `docs/CI-INVARIANTS.md`).
+  satisfy the context before the real run's check-run exists
+  (`docs/CI-INVARIANTS.md`).
 - **So: when a mixed PR merges, watch the real run to completion**
   (`gh run watch <run-id>`) and fix forward on `main` if it goes red — don't walk
   away on the merge notification. → `docs/CI-INVARIANTS.md` § "A green
