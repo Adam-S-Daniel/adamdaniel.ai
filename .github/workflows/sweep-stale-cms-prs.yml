@@ -26,7 +26,7 @@ jobs:
     # Pinned to the same cms-platform release as the other callers
     # (single-version lockstep; see platform.lock). The reusable declares the
     # CMS_E2E_PAT workflow_call secret, so we map it explicitly like every other caller.
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/sweep-stale-cms-prs.yml@v0.1.217
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/sweep-stale-cms-prs.yml@0f3b1b8b283c5522e3eb283ed72326b928ccb42c
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
     with:

@@ -40,9 +40,9 @@ jobs:
     # always-report + screenshot-path + serve-path fixes — the PR side renders
     # the real built site, so no-change PRs come back ~0 diffs and
     # approve-regression auto-passes. platform_ref MUST match the @<ref> pin.
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/visual-regression.yml@v0.1.217
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/visual-regression.yml@0f3b1b8b283c5522e3eb283ed72326b928ccb42c
     with:
-      platform_ref: v0.1.217
+      platform_ref: 0f3b1b8b283c5522e3eb283ed72326b928ccb42c
     secrets:
       # Optional — drop any the site doesn't use. The AWS steps no-op when
       # PREVIEW_BUCKET (a repo var) is unset; PREVIEW_CLOUDFRONT_ID only
