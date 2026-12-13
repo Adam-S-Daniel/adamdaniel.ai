@@ -56,7 +56,9 @@ link from a `cms.nav_links` entry, not a header override.
    Markdown context shown below the embed.
    ```
 
-   `embed_src` is what the layout iframes. Omit it for a non-embed page.
+   `embed_src` is what the layout iframes. The CMS requires it
+   (`admin/collections.site.yml`), so only a hand-written `_tools/<slug>.md`
+   can omit it, for a non-embed page.
 
 3. **Build and verify** (no CSP is enforced on public `/tools/` pages — the
    admin CSP covers `/admin/` only — so inline scripts and CDN deps work):
