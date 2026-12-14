@@ -22,9 +22,9 @@ permissions:
 
 jobs:
   preview-media:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/preview-media.yml@v0.1.222
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/preview-media.yml@664038fb88c2f458880c10c7af6c20e85648b80b
     with:
       pr_number: ${{ github.event.pull_request.number }}
       base_ref: ${{ github.base_ref }}
       apex: adamdaniel.ai
-      platform_ref: v0.1.222
+      platform_ref: 664038fb88c2f458880c10c7af6c20e85648b80b
