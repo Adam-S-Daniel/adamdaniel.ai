@@ -1,6 +1,6 @@
 {
   "registry": "Adam-S-Daniel/adam-agentskills",
-  "ref": "2caa099eb55e95ab09d5a92970ff30f79c1e9d90",
+  "ref": "6f8edbd69bf05e6a184ba9e2128711dd149426e7",
   "bundles": [
     "adam-anything-anywhere",
     "adam-coding-anywhere"
@@ -8,7 +8,7 @@
   "sources": [
     {
       "registry": "Adam-S-Daniel/cms-platform",
-      "ref": "42f1d47e3c8e705705f026abcd8c6a5d43e5e228",
+      "ref": "7b53c1401bd226d7aa2871ecb5b0d05746226f31",
       "bundles": [
         "cms-platform"
       ],
@@ -28,7 +28,7 @@
     "adam-coding-anywhere/review-bash-ci-reliability": "sha256:fc025b6ccc11282445b6ce1a465b1e80e2fbcbca3cbb66fc9ee1cdfce04dfe2c",
     "adam-coding-anywhere/skills-doctor": "sha256:ec87d6bfa64268bca0231d55ebf892d8daecd62250c40af2784de1e79f821b24",
     "adam-coding-anywhere/vendor-release-impact-issues": "sha256:7c29bc5f0dc5f34ce510d9a98381d97eb6aa5528e28d903dbd8c304a12b10af1",
-    "adam-coding-anywhere/workflow-path-audit": "sha256:5a382854b1931ea165ffe920589d04ae89b66c72a642f10151f774ccd23aac73",
+    "adam-coding-anywhere/workflow-path-audit": "sha256:14a34e175ffb1e2ce205a68949987fadd97a4f244fe8c6ae53dda35f7ee22f03",
     "cms-platform/admin-config-render": "sha256:aeaed72e1376a249a11be21b222ab35611c8708076e4087848cdf4d68ebbdfea",
     "cms-platform/aws-bootstrap": "sha256:5ed26a19396a40e6966adc4881d7e01dc8fca46a79e044070a31db2dcff70920",
     "cms-platform/browser-testing": "sha256:b4bd29b37750b290a51648a6a561e9e2bc11662d9f85e2833f875086df2dfbc4",
@@ -36,9 +36,9 @@
     "cms-platform/cms-stuck-pr-triage": "sha256:d769bce8d3203cf03cf7e0496a18b6f54e34374fb5a282de6c7239be9d762e85",
     "cms-platform/code-quality": "sha256:6ea0a23b48dc7488bbc2e1f804b8ea823ea13eeff826318d66b34134ef680fb7",
     "cms-platform/editorial-label-audit": "sha256:b97df47d7399768926ce418fbc75803c2dd9fabfd6e8b4931d73e8c0b6a643d2",
-    "cms-platform/platform-release-and-bump": "sha256:32d09079f737fecc66e2cfbcd5db39a677c49e5125c8369a32040d9128fcfff6",
+    "cms-platform/platform-release-and-bump": "sha256:637f6776120116d3ef0b1f9ece4a3ca295c4c13d49fc0d90063604d2108e7fb1",
     "cms-platform/post-failure-comment": "sha256:57f5f1839670921a145482b0a46082497192fff9e7c99e81337d3a3d4f399c1b",
     "cms-platform/preview-environments": "sha256:91521ccd8308140b818a726c4a9cd8070cf14b8b4061bd99badf6e8ec3a3003d"
   },
-  "generated_from": "2caa099eb55e95ab09d5a92970ff30f79c1e9d90"
+  "generated_from": "6f8edbd69bf05e6a184ba9e2128711dd149426e7"
 }
