@@ -40,7 +40,7 @@ jobs:
   # workflow sees the caller's `github.event`). When it decides no, that job is
   # skipped before a runner is allocated.
   signal:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-watchdog-signal.yml@v0.1.223
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-watchdog-signal.yml@b3687e30936318e8af9362d907dffdc35f96e6c3
     secrets:
       # The CMS automation App's private key, with vars.CMS_AUTOMATION_APP_ID
       # set on this repo. Named explicitly, never a blanket secrets pass-through.
