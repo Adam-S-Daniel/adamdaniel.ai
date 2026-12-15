@@ -27,8 +27,8 @@ permissions:
 
 jobs:
   probe:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/canary-prod.yml@v0.1.226
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/canary-prod.yml@3247d1563d3f984112dff01e506f7c560a2bc9ed
     with:
       prod_url: https://adamdaniel.ai
       apex: adamdaniel.ai
-      platform_ref: v0.1.226
+      platform_ref: 3247d1563d3f984112dff01e506f7c560a2bc9ed

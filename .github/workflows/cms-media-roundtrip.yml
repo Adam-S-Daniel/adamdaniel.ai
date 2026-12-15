@@ -37,9 +37,9 @@ permissions:
 
 jobs:
   media-roundtrip:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-media-roundtrip.yml@v0.1.226
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-media-roundtrip.yml@3247d1563d3f984112dff01e506f7c560a2bc9ed
     with:
       # Pin to the SAME ref as the `uses:` pin above so the harness matches.
-      platform_ref: v0.1.226
+      platform_ref: 3247d1563d3f984112dff01e506f7c560a2bc9ed
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
