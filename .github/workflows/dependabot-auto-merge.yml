@@ -19,6 +19,6 @@ permissions:
 
 jobs:
   auto-merge:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/dependabot-auto-merge.yml@v0.1.228
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/dependabot-auto-merge.yml@a147dfac4771ef92799e04cb992037aeeee67b24
     with:
-      platform_ref: v0.1.228
+      platform_ref: a147dfac4771ef92799e04cb992037aeeee67b24
