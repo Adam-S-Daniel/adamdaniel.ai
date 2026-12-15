@@ -2,6 +2,7 @@
 # Maintained by the source repo's site-sync/site-preview workflows
 # (github.com/Adam-S-Daniel/claude-memory-map) — don't hand-edit.
 repo: Adam-S-Daniel/claude-memory-map
-ref: main
-commit: ca755fa4221b56917de8d56080125930282f2872
-source_committed_at: 2026-12-14T16:02:17-05:00
+ref: pr-144
+commit: 44ef36b8886c5b7d481466c099dec595953572bf
+source_committed_at: 2026-12-15T10:48:15-05:00
+source_pr: 144
