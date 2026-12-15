@@ -40,6 +40,11 @@ cms:
   # Inert while /admin is still served from the apex: the admin scripts act on
   # it only when the page's own origin equals it.
   admin_origin: https://admin.adamdaniel.ai
+  # Visitor analytics at /admin/analytics/ (cms-platform docs/SITE-ANALYTICS.md):
+  # the page and its link appear only with this set; data comes from the
+  # analytics-api stack and the daily analytics-rollup workflow.
+  analytics:
+    api_url: https://analytics-api.adamdaniel.ai
   # Header links after the theme's Blog link (the theme header's seam,
   # cms-platform v0.1.197). Keep the trailing slash: it is what marks the
   # current section with aria-current on a page under the link. Block style,
