@@ -20,8 +20,6 @@ on:
       - '_posts/**'
       - '!_posts/2099-*'
       - '!_posts/*-e2e-*'
-  schedule:
-    - cron: '41 11 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -37,7 +35,7 @@ permissions:
 
 jobs:
   check:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/page-frame-live.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/page-frame-live.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
       # A repository variable (comma-separated logins), shared with the publish
       # watchdog, so this caller carries no site-specific value.

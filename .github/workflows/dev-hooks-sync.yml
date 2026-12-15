@@ -2,17 +2,15 @@
 # Delivers + keeps current the secrets-scan + lint-staged pre-commit guards (issue #116).
 name: Dev-hooks sync
 on:
-  schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC
   workflow_dispatch:
 permissions:
   contents: write
   pull-requests: write
 jobs:
   sync:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/dev-hooks-sync.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/dev-hooks-sync.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
-      platform_ref: v0.1.227
+      platform_ref: d42795774c8813c2d581fdcc49995f361eaa3811
     secrets:
       # So the sync PR triggers this repo's CI: the CMS automation App's private
       # key, with vars.CMS_AUTOMATION_APP_ID set on this repo. The only credential

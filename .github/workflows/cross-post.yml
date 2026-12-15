@@ -40,10 +40,6 @@ on:
       # anyway; excluding the paths here just saves the run.
       - '!_posts/2099-*'
       - '!_posts/*-e2e-*'
-  # Weekly (Mondays): the scheduled run ONLY checks the LinkedIn token's age
-  # from `vars.LINKEDIN_TOKEN_MINTED` (red from day 50 of its 60).
-  schedule:
-    - cron: '23 6 * * 1'
   workflow_dispatch:
     inputs:
       post_path:
@@ -73,7 +69,7 @@ permissions:
 
 jobs:
   cross-post:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cross-post.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cross-post.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
       prod_url: https://adamdaniel.ai
       mastodon_instance: https://hachyderm.io
@@ -84,7 +80,7 @@ jobs:
       dry_run: ${{ inputs.dry_run || false }}
       visibility: ${{ inputs.visibility || 'public' }}
       targets: ${{ inputs.targets || 'all' }}
-      platform_ref: v0.1.227
+      platform_ref: d42795774c8813c2d581fdcc49995f361eaa3811
     secrets:
       MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
       LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}

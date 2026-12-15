@@ -19,9 +19,6 @@ run-name: >-
 on:
   repository_dispatch:
     types: [publish-watchdog]
-  schedule:
-    # Every 6 hours at an off-peak minute; lag does not matter for a catch-all.
-    - cron: '23 */6 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -46,7 +43,7 @@ concurrency:
 
 jobs:
   sweep:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-watchdog.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-watchdog.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
       # A repository variable (comma-separated logins), so this caller carries no
       # site-specific value. Empty means issues are not assigned.

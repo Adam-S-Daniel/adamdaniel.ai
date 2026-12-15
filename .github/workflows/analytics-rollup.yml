@@ -19,9 +19,6 @@ run-name: >-
    || format('manual — @{0}', github.actor) }}
 
 on:
-  schedule:
-    # 06:17 UTC daily: after midnight UTC, off the hour.
-    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -35,9 +32,9 @@ permissions:
 
 jobs:
   rollup:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/analytics-rollup.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/analytics-rollup.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
-      platform_ref: v0.1.227
+      platform_ref: d42795774c8813c2d581fdcc49995f361eaa3811
       date: ${{ inputs.date || '' }}
     secrets:
       rollup_role_arn: ${{ secrets.ANALYTICS_ROLLUP_ROLE_ARN }}

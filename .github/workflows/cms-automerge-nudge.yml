@@ -19,11 +19,6 @@ run-name: >-
    || format('manual — @{0}', github.actor) }}
 
 on:
-  schedule:
-    # Every 5 minutes — well under the 6h sweep threshold so a stuck PR
-    # is recovered long before it would be closed. Cron load is ~288
-    # runs/day, each <1 min, one GraphQL query + 0-N tiny mutations.
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +35,7 @@ concurrency:
 
 jobs:
   nudge:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
       # Required-status-check contexts this site's branch protection
       # enforces — mirror `.github/rulesets/main.json`. One per line.

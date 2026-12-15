@@ -21,10 +21,10 @@ permissions:
 
 jobs:
   preview-delete:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-delete-published-preview.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-delete-published-preview.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
       pr_number: ${{ inputs.pr_number }}
       apex: adamdaniel.ai
-      platform_ref: v0.1.227
+      platform_ref: d42795774c8813c2d581fdcc49995f361eaa3811
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}

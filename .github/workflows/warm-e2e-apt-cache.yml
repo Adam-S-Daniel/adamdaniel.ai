@@ -20,11 +20,6 @@ run-name: >-
    || format('manual — @{0}', github.actor) }}
 
 on:
-  schedule:
-    # Daily, off-peak and ahead of the day's PR traffic. Runner images roll
-    # roughly weekly; a daily run re-keys the entry within a day of a rollout
-    # and keeps it well inside actions/cache's 7-day idle eviction.
-    - cron: '37 2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,4 +27,4 @@ permissions:
 
 jobs:
   warm:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/warm-e2e-apt-cache.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/warm-e2e-apt-cache.yml@d42795774c8813c2d581fdcc49995f361eaa3811

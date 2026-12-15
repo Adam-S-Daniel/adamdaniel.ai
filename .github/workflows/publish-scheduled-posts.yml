@@ -15,8 +15,6 @@ run-name: >-
         && format('scheduled — {0}', github.event.schedule)
    || format('manual — @{0}', github.actor) }}
 on:
-  schedule:
-    - cron: '0 14 * * *'
   workflow_dispatch:
 # The reusable only reads the repo with GITHUB_TOKEN — every write (the
 # branch push, the PR, the labels) goes through CMS_E2E_PAT. The old
@@ -26,9 +24,9 @@ permissions:
   id-token: write
 jobs:
   publish:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
-      platform_ref: v0.1.227
+      platform_ref: d42795774c8813c2d581fdcc49995f361eaa3811
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
       MEDIA_ARCHIVE_CAPTURE_ROLE_ARN: ${{ secrets.MEDIA_ARCHIVE_CAPTURE_ROLE_ARN }}

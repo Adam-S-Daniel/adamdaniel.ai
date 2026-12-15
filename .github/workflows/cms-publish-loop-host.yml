@@ -17,11 +17,6 @@ run-name: >-
    || format('manual — @{0}', github.actor) }}
 
 on:
-  schedule:
-    # 12:00 UTC daily. All real-prod loops serialize through the shared
-    # `prod-mutating-loop` concurrency group declared on each loop's
-    # heavy job, so mutual exclusion is structural, not time-based.
-    - cron: '0 12 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -51,9 +46,9 @@ permissions:
 
 jobs:
   host-loop:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-publish-loop-host.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-publish-loop-host.yml@d42795774c8813c2d581fdcc49995f361eaa3811
     with:
       # Pin to the SAME ref as the `uses:` pin above so the harness matches.
-      platform_ref: v0.1.227
+      platform_ref: d42795774c8813c2d581fdcc49995f361eaa3811
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
