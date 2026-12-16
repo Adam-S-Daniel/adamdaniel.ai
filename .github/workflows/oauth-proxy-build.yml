@@ -19,4 +19,4 @@ permissions:
 
 jobs:
   probe:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/oauth-proxy-build.yml@v0.1.229
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/oauth-proxy-build.yml@ceef14bfedad0bf5d06c2f97d06af566e89f0f65

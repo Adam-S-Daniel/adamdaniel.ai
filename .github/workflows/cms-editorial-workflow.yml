@@ -11,9 +11,9 @@ permissions:
   issues: write
 jobs:
   editorial:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-editorial-workflow.yml@v0.1.229
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-editorial-workflow.yml@ceef14bfedad0bf5d06c2f97d06af566e89f0f65
     with:
       # Pin to the SAME ref as the `uses:` pin above so the module matches.
-      platform_ref: v0.1.229
+      platform_ref: ceef14bfedad0bf5d06c2f97d06af566e89f0f65
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
