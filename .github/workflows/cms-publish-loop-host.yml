@@ -46,9 +46,9 @@ permissions:
 
 jobs:
   host-loop:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-publish-loop-host.yml@v0.1.233
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-publish-loop-host.yml@b363637b82654134ac8e172be4df53b407fd31ed
     with:
       # Pin to the SAME ref as the `uses:` pin above so the harness matches.
-      platform_ref: v0.1.233
+      platform_ref: b363637b82654134ac8e172be4df53b407fd31ed
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
