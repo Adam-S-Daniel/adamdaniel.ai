@@ -33,6 +33,6 @@ jobs:
   # The job name is the first half of the published context —
   # `agent-checks / agent-checks` — so it must stay `agent-checks`.
   agent-checks:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/site-agent-checks.yml@v0.1.232
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/site-agent-checks.yml@39daca970937e34f4f0afeaf6c755c6ed992500b
     secrets:
       privacy_denylist: ${{ secrets.PRIVACY_DENYLIST }}
