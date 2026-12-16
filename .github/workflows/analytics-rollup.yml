@@ -32,9 +32,9 @@ permissions:
 
 jobs:
   rollup:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/analytics-rollup.yml@v0.1.231
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/analytics-rollup.yml@ff8fa833b72ba1569885d12c1524d0ade76448f1
     with:
-      platform_ref: v0.1.231
+      platform_ref: ff8fa833b72ba1569885d12c1524d0ade76448f1
       date: ${{ inputs.date || '' }}
     secrets:
       rollup_role_arn: ${{ secrets.ANALYTICS_ROLLUP_ROLE_ARN }}

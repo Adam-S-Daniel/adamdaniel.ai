@@ -21,10 +21,10 @@ permissions:
 
 jobs:
   preview-loops:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-preview-loops.yml@v0.1.231
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-preview-loops.yml@ff8fa833b72ba1569885d12c1524d0ade76448f1
     with:
       pr_number: ${{ inputs.pr_number }}
       apex: adamdaniel.ai
-      platform_ref: v0.1.231
+      platform_ref: ff8fa833b72ba1569885d12c1524d0ade76448f1
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
