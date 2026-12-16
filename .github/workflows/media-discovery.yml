@@ -34,9 +34,9 @@ permissions:
 
 jobs:
   media-discovery:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/media-discovery.yml@v0.1.230
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/media-discovery.yml@1d39edf7464b9f5894bcee5eb75d6e79c0c7587b
     with:
-      platform_ref: v0.1.230
+      platform_ref: 1d39edf7464b9f5894bcee5eb75d6e79c0c7587b
     secrets:
       anthropic_api_key: ${{ secrets.MEDIA_DISCOVERY_ANTHROPIC_API_KEY }}
       app_private_key: ${{ secrets.CMS_AUTOMATION_APP_PRIVATE_KEY }}
