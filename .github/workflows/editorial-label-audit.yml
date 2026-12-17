@@ -16,6 +16,6 @@ permissions:
 
 jobs:
   audit:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/editorial-label-audit.yml@v0.1.234
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/editorial-label-audit.yml@7658efd7adbe4a0fe49263ac49b405e033dbae92
     with:
-      platform_ref: v0.1.234
+      platform_ref: 7658efd7adbe4a0fe49263ac49b405e033dbae92
