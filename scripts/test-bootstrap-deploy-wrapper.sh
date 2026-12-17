@@ -47,6 +47,7 @@ cat >"$dest/infrastructure/bootstrap/deploy.sh" <<'PLATFORM'
 echo "ADMIN_CSP_MODE=${ADMIN_CSP_MODE-<unset>}"
 echo "CREATE_APEX_DNS_RECORDS=${CREATE_APEX_DNS_RECORDS-<unset>}"
 echo "ADMIN_DOMAIN=${ADMIN_DOMAIN-<unset>}"
+echo "CREATE_OIDC_PROVIDER=${CREATE_OIDC_PROVIDER-<unset>}"
 PLATFORM
 STUB
 chmod +x "$SCRATCH/bin/aws" "$SCRATCH/bin/git"
@@ -56,7 +57,7 @@ FAILED=0
 
 # run_wrapper [VAR=value ...] -> stdout of the stub platform deploy.sh
 run_wrapper() {
-  env -u ADMIN_CSP_MODE -u CREATE_APEX_DNS_RECORDS -u ADMIN_DOMAIN -u APEX_DOMAIN "$@" PATH="$SCRATCH/bin:$PATH" \
+  env -u ADMIN_CSP_MODE -u CREATE_OIDC_PROVIDER -u CREATE_APEX_DNS_RECORDS -u ADMIN_DOMAIN -u APEX_DOMAIN "$@" PATH="$SCRATCH/bin:$PATH" \
     bash "$SCRATCH/repo/infrastructure/bootstrap/deploy.sh" 2>"$SCRATCH/stderr"
 }
 
@@ -92,6 +93,15 @@ expect "an explicitly empty ADMIN_DOMAIN rolls back" "ADMIN_DOMAIN=" "$out"
 
 out="$(run_wrapper ADMIN_DOMAIN=edit.example.com)" || out="wrapper exited non-zero: $(cat "$SCRATCH/stderr")"
 expect "an explicit ADMIN_DOMAIN passes through" "ADMIN_DOMAIN=edit.example.com" "$out"
+
+# aws-estate's github-oidc-provider stack owns the account's provider
+# (cms-platform#1343), so the bootstrap stack never creates one, whatever the
+# shell exports.
+out="$(run_wrapper)" || out="wrapper exited non-zero: $(cat "$SCRATCH/stderr")"
+expect "the OIDC provider is not stack-owned" "CREATE_OIDC_PROVIDER=false" "$out"
+
+out="$(run_wrapper CREATE_OIDC_PROVIDER=true)" || out="wrapper exited non-zero: $(cat "$SCRATCH/stderr")"
+expect "CREATE_OIDC_PROVIDER=true is overridden" "CREATE_OIDC_PROVIDER=false" "$out"
 
 echo "$PASS passed, $FAILED failed"
 [[ "$FAILED" -eq 0 ]]
