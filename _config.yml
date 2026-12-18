@@ -48,6 +48,7 @@ cms:
     modules:
       log_archive: scrambled-ips
       report: goaccess
+      trends: athena
   # Header links after the theme's Blog link (the theme header's seam,
   # cms-platform v0.1.197). Keep the trailing slash: it is what marks the
   # current section with aria-current on a page under the link. Block style,
