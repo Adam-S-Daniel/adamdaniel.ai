@@ -57,8 +57,8 @@ CloudFront Functions maps `Host: preview-pr${N}...` to the S3 key prefix
 the mechanics.
 
 **Sign-in is a GitHub App, not an OAuth App.** Editors sign in through the GitHub
-App `adamdaniel-ai-cms-signin` (live since 2026-11-30, installed on this repo only);
-the old OAuth Apps were deleted on 2026-12-04. The Lambda proxy stack
+App `adamdaniel-ai-cms-signin` (installed on this repo only); there is no OAuth App.
+The Lambda proxy stack
 `adamdaniel-ai-oauth-proxy` still brokers the handshake, and the editor is served from
 `https://admin.adamdaniel.ai` (`cms.admin_origin` in `_config.yml`). Rollout record and
 the permission set: cms-platform's
@@ -159,10 +159,8 @@ without them is harmful:
 - **`CREATE_APEX_DNS_RECORDS=true`.** adamdaniel.ai's apex/www A-records are
   STACK-MANAGED but the platform template gates them on `CreateApexDnsRecords`
   (default `false`), so without that export a redeploy would DELETE the live apex
-  DNS and take the site offline. Do NOT drop it (this was a reviewer-caught
-  regression in the template-removal PR, #1922).
-- **`ADMIN_CSP_MODE=enforce`** (default; the admin CSP has been enforced since
-  2026-10-05). The platform script defaults to `report-only`, so without the export
+  DNS and take the site offline. Do NOT drop it.
+- **`ADMIN_CSP_MODE=enforce`** (default; the admin CSP is enforced). The platform script defaults to `report-only`, so without the export
   a plain redeploy silently reverts the live CSP to warn-only. Roll back with
   `ADMIN_CSP_MODE=report-only bash infrastructure/bootstrap/deploy.sh`.
 - **`ADMIN_DOMAIN` defaults to `admin.<apex>`**, the editor's own host (it exists;
@@ -170,11 +168,11 @@ without them is harmful:
   platform script re-sends every parameter, so without the default a redeploy would
   ask CloudFormation to REMOVE the admin distribution, certificate and record. Do
   NOT drop it. Roll back with `ADMIN_DOMAIN= bash infrastructure/bootstrap/deploy.sh`.
-- **`CREATE_OIDC_PROVIDER=false`.** The `adamdaniel-ai-bootstrap` stack no longer
-  owns this account's GitHub OIDC provider: since 2026-12-17
+- **`CREATE_OIDC_PROVIDER=false`.** The `adamdaniel-ai-bootstrap` stack does not
+  own this account's GitHub OIDC provider:
   [aws-estate](https://github.com/Adam-S-Daniel/aws-estate/blob/main/docs/access-strategy.md)'s
-  `github-oidc-provider` stack holds it, retained on delete (cms-platform#1343), as
-  jodidaniel.com's wrapper also pins. Setting it to `true` would ask the stack to
+  `github-oidc-provider` stack holds it, retained on delete, as jodidaniel.com's
+  wrapper also pins. Setting it to `true` would ask the stack to
   create a second provider for the same URL, which IAM refuses, so the deploy fails
   without changing anything.
 
