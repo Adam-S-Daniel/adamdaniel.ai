@@ -35,7 +35,7 @@ permissions:
 
 jobs:
   check:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/page-frame-live.yml@v0.1.235
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/page-frame-live.yml@72930ade08c060497355b9c8be42485a1d9adf37
     with:
       # A repository variable (comma-separated logins), shared with the publish
       # watchdog, so this caller carries no site-specific value.
