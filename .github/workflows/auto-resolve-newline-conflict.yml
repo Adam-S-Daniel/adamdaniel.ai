@@ -4,7 +4,7 @@
 # newline-conflict resolution to the platform's reusable workflow. The
 # resolver script lives in the platform repo — this caller only translates
 # the trigger payload into the reusable's inputs. Keep `platform_ref` equal
-# to the `@<sha>` pin on the `uses:` line so the script matches the
+# to the `@<tag>` pin on the `uses:` line so the script matches the
 # workflow version.
 name: Auto-resolve newline-only merge conflicts on CMS PRs
 run-name: >-

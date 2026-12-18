@@ -8,10 +8,12 @@
 # BLOCKED (issue #1815 Blocker 1 — see the reusable's header for the
 # full #1812 differential).
 #
-# The `required_contexts` list below MUST stay in lock-step with THIS
-# repo's `.github/rulesets/main.json` `required_status_checks` array
-# (lint-locked by this repo's copy of e2e/cms-automerge-nudge.test.js).
-# Keep `@<sha>` on the `uses:` line pinned to a released platform tag.
+# The `required_contexts` list below MUST stay equal to the required status
+# checks of this repo's live `main` ruleset. That ruleset is declared in
+# cms-platform's `repo-settings.yml` (`ruleset_library.consumer-main`), which
+# the platform's `e2e/cms-automerge-nudge.test.js` lints this list against; the
+# repo's own `.github/rulesets/main.json` is not the source of truth.
+# Keep `@<tag>` on the `uses:` line pinned to a released platform tag.
 name: CMS auto-merge nudge
 run-name: >-
   ${{ github.event_name == 'schedule'
@@ -38,7 +40,8 @@ jobs:
     uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@v0.1.241
     with:
       # Required-status-check contexts this site's branch protection
-      # enforces — mirror `.github/rulesets/main.json`. One per line.
+      # enforces — mirror cms-platform's `repo-settings.yml`
+      # `ruleset_library.consumer-main`. One per line.
       # Thin-caller topology: each context is `<caller-job-id> /
       # <reusable-job-id>` (the name GitHub surfaces for a reusable
       # called from a caller job).

@@ -2,7 +2,7 @@
 # `.github/workflows/canary-prod.yml`. Owns the schedule + dispatch
 # trigger + run-name; delegates the read-only prod canary probe to the
 # platform's reusable workflow. Keep `platform_ref` equal to the
-# `@<sha>` pin on the `uses:` line.
+# `@<tag>` pin on the `uses:` line.
 name: Production Canary
 run-name: >-
   ${{ github.event_name == 'schedule'

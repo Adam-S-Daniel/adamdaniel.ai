@@ -4,7 +4,7 @@
 # playground loop to the platform's reusable workflow. The e2e harness +
 # the cms-recursion-gate / await-prod-deploy / post-failure-comment
 # composites all live in the platform repo. Keep `platform_ref` equal to
-# the `@<sha>` pin on the `uses:` line.
+# the `@<tag>` pin on the `uses:` line.
 #
 # Site identity (CMS_PROD_URL / CMS_APEX) + the PROD_PLAYGROUND_MODE
 # sunset gate are read from THIS repo's VARS by the reusable workflow.

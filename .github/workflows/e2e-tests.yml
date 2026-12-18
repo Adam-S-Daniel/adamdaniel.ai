@@ -3,7 +3,7 @@
 # Playwright suite to the platform's reusable workflow. The harness,
 # specs, configs, and the post-failure-comment composite action all live
 # in the platform repo — this caller only supplies the site's identity
-# (deployed URLs) as inputs. Keep `platform_ref` equal to the `@<sha>`
+# (deployed URLs) as inputs. Keep `platform_ref` equal to the `@<tag>`
 # pin on the `uses:` line so the harness matches the workflow version.
 name: E2E Tests
 run-name: "${{ format('PR #{0} — {1}', github.event.pull_request.number, github.event.pull_request.title) }}"

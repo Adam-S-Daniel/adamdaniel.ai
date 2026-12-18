@@ -6,7 +6,7 @@
 # The pipeline (detect-changed-pages.js, compute-visual-diffs.js,
 # visual-regression-salient.js, generate-video.sh, regression-video.spec.js,
 # playwright.regression.config.js) lives in the platform repo's e2e/. Keep
-# `platform_ref` equal to the `@<sha>` pin on the `uses:` line.
+# `platform_ref` equal to the `@<tag>` pin on the `uses:` line.
 #
 # Site identity (CMS_APEX / PREVIEW_BUCKET / AWS_REGION) is read from THIS
 # repo's VARS by the reusable workflow; AWS/CloudFront secrets are wired

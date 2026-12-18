@@ -44,17 +44,15 @@
 # subtree cannot be carved back out; the list below therefore enumerates only
 # content subtrees that can never hold one of the six.
 #
-# NOT A REQUIRED CHECK, verified live 2026-08-20 against
-# `GET /repos/Adam-S-Daniel/adamdaniel.ai/rulesets` (ruleset `main`, id
-# 13985217): the required contexts are exactly `editorial / validate-content`,
-# `scan / scan`, `parity / parity`, `preview-media / preview-media`, `e2e / e2e`
-# and `visual-regression / approve-regression`. The context THIS file publishes
-# is `pin-consistency / pin-consistency` (the job ids, not the file name) and it
-# is not among them. That matters: a workflow excluded by `paths-ignore` emits
-# NO check run at all, so a required context would hang forever ("Waiting for
-# status to be reported"). If this is ever made required, this filter must be
-# removed or given a mirroring stub caller, exactly as `e2e-stub.yml` does for
-# `e2e / e2e`.
+# NOT A REQUIRED CHECK. The required contexts are the ones in cms-platform's
+# `repo-settings.yml` `ruleset_library.consumer-main`, and the context THIS file
+# publishes, `pin-consistency / pin-consistency` (the job ids, not the file
+# name), is not among them. That matters: a workflow excluded by `paths-ignore`
+# emits NO check run at all, so a required context would hang forever ("Waiting
+# for status to be reported"). If this is ever made required, this filter must
+# be removed and the trigger kept broad, with the salient-path decision made in
+# an early step (cms-platform's `docs/CI-INVARIANTS.md`, "A required context has
+# one publisher").
 #
 # Keep `platform_ref` pinned to the SAME release as the `uses:@<tag>` below —
 # this guard's whole point is that they (and every other platform pin) agree.
