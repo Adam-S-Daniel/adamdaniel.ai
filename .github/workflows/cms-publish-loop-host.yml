@@ -3,7 +3,7 @@
 # triggers + run-name; delegates the host-repo canary publish loop to the
 # platform's reusable workflow. The e2e harness + the cms-recursion-gate /
 # await-prod-deploy / post-failure-comment composites all live in the
-# platform repo. Keep `platform_ref` equal to the `@<sha>` pin on the
+# platform repo. Keep `platform_ref` equal to the `@<tag>` pin on the
 # `uses:` line.
 #
 # Site identity (CMS_PROD_URL / CMS_APEX) is read from THIS repo's VARS by

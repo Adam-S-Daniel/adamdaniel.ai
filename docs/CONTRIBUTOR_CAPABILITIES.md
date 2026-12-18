@@ -2,7 +2,9 @@
 
 Each row maps a documented contributor capability (from `AGENTS.md`,
 `admin/config.yml`, and `docs/CONTENT_GUIDE.md`) to the Playwright spec
-that proves it works end-to-end against the local Decap backend.
+that proves it works end-to-end against the local Decap backend. The specs
+live in the cms-platform repo's `e2e/` directory (this repo tracks none) and
+run against this site from a platform checkout; see [`TESTING.md`](TESTING.md).
 
 | Capability | Spec | Verified |
 | --- | --- | --- |
@@ -14,7 +16,7 @@ that proves it works end-to-end against the local Decap backend.
 | Upload a featured image | `e2e/cms-image-upload.spec.js` — uploads `e2e/fixtures/tiny-pixel.png`, asserts it lands directly in `assets/images/uploads/` (flat, no subdirectory), that the front matter references the byte-identical public URL, and that the rendered `<img.featured-image>` src actually fetches **200** | yes |
 | Full media round trip on the real live site (upload via Media UI → add to post → publish → image loads on adamdaniel.ai → remove from post → publish → delete via Media UI → image URL 404s) | `e2e/cms-media-roundtrip.spec.js` — real Decap + real GitHub backend + real production deploy, no backdoors. Gated to the `cms-publish-loop-prod.yml` workflow (PROD_PLAYGROUND_MODE) | yes |
 | Create / edit / delete a Tag | `e2e/cms-smoke.spec.js` (create+save+delete) and `e2e/cms-editorial-workflow.spec.js` (create-through-workflow) | yes |
-| Create / edit / delete a Project | `e2e/cms-project-crud.spec.js` — drives title / technology / url_link / featured, asserts the on-disk file at create / edit / delete | yes |
+| Create / edit / delete a Project | `e2e/cms-project-crud.spec.js` — drives title / technology / url_link / featured, asserts the on-disk file at create / edit / delete. **Opts out on this site**: Projects is switched off and hidden in `/admin`, so there is no editor to round-trip (the platform's `e2e/base-collections-guards.js`) | n/a here |
 | Create / edit / delete a Page (with permalink) | `e2e/cms-page-crud.spec.js` — drives title / permalink / published / body, rebuilds Jekyll, fetches the permalink, asserts the body renders, then edits + deletes | yes |
 | Open Live Preview | `e2e/preview-shell.spec.js` (preview shell contract) and `e2e/preview-bridge.spec.js` (admin → preview broadcast bridge) | yes |
 | Use Status dropdown (Draft → In Review → Ready) | `e2e/cms-editorial-workflow.spec.js` (`Status dropdown cycles Draft → In Review → Ready on the saved draft`) | yes |
@@ -23,10 +25,11 @@ that proves it works end-to-end against the local Decap backend.
 
 ## What is NOT covered end-to-end
 
-- **`publish-scheduled-posts.yml` cron firing live.** The spec only
+- **`publish-scheduled-posts.yml` firing live on its schedule.** The spec only
   invokes the underlying Python script and yaml-parses the workflow
-  wiring; the GitHub Actions cron itself runs daily at 14:00 UTC and
-  exercising the live trigger requires waiting for the schedule.
+  wiring; the workflow itself runs daily at 14:00 UTC (an entry in
+  `.github/scheduler.yml`, not a cron in the workflow file), and
+  exercising the live trigger requires waiting for that dispatch.
 - **GitHub-backed Save → PR loop.** Driving real OAuth + GitHub from a
   spec is out of scope; `e2e/cms-publish-flow.spec.js` already covers the
   publish loop against `local_backend: true`, and the editorial-workflow

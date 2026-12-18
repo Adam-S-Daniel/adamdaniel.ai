@@ -24,9 +24,11 @@
 #
 # One-time setup that creates (via the platform template):
 #   1. S3 bucket for CloudFormation/SAM deployment artifacts
-#   2. GitHub OIDC identity provider in AWS IAM
-#   3. IAM role for GitHub Actions (assumed via OIDC — no long-lived keys)
-#   4. ACM certs + preview/production CloudFront distributions + Route53 records
+#   2. Two IAM roles for GitHub Actions, assumed via OIDC (no long-lived keys):
+#      adamdaniel-ai-github-actions (production deploy) and
+#      adamdaniel-ai-github-actions-preview (preview deploy)
+#   3. ACM certs + preview/production CloudFront distributions + Route53 records
+# The GitHub OIDC identity provider itself is NOT created here (see below).
 #
 # Prerequisites:
 #   • AWS CLI v2  (aws --version)
@@ -127,10 +129,10 @@ export CREATE_OIDC_PROVIDER=false
 # on CreateApexDnsRecords (DEFAULT false, for pre-go-live sites). Force it true so a
 # redeploy never deletes the production apex/www DNS (would take the site offline).
 export CREATE_APEX_DNS_RECORDS="${CREATE_APEX_DNS_RECORDS:-true}"
-# The admin CSP has been ENFORCED since 2026-10-05. The platform deploy.sh defaults
-# ADMIN_CSP_MODE to `report-only`, so without this export a plain redeploy would
-# silently revert the live CSP to warn-only. This wrapper does not source
-# site-params.env, so the default lives here. Roll back with
+# The admin CSP has been ENFORCED since 2026-10-05. Unset, the platform deploy.sh
+# keeps the deployed stack's AdminCspMode; only a new stack gets `report-only`.
+# This default states the live mode here and covers a recreated stack. This
+# wrapper does not source site-params.env, so the default lives here. Roll back with
 # `ADMIN_CSP_MODE=report-only bash infrastructure/bootstrap/deploy.sh`.
 export ADMIN_CSP_MODE="${ADMIN_CSP_MODE:-enforce}"
 # The editor's own host (cms-platform#517; runbook: cms-platform

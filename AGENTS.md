@@ -45,15 +45,24 @@ Personal website and blog for Adam Daniel (Freelance AI Engineer). Jekyll static
 ```text
 Production:   adamdaniel.ai                     → CloudFront → S3
 Preview:      preview-pr${N}.adamdaniel.ai      → CloudFront → S3 (/pr-${N}/)
-CMS:          adamdaniel.ai/admin/              → Decap CMS → GitHub OAuth → Lambda
+CMS:          admin.adamdaniel.ai               → Decap CMS → GitHub App sign-in → Lambda
+              (adamdaniel.ai/admin/ redirects there)
 ```
 
 Each PR gets its own subdomain under `*.adamdaniel.ai`; a single preview
 CloudFront distribution serves the whole preview bucket, and a pair of
 CloudFront Functions maps `Host: preview-pr${N}...` to the S3 key prefix
 `/pr-${N}/` and back, so preview and prod share one root-relative URL structure
-(no `/pr-N/` in any visible URL). → `docs/WORKFLOWS.md` § "Preview host-to-prefix
-mapping".
+(no `/pr-N/` in any visible URL). The platform's **preview-environments** skill has
+the mechanics.
+
+**Sign-in is a GitHub App, not an OAuth App.** Editors sign in through the GitHub
+App `adamdaniel-ai-cms-signin` (installed on this repo only); there is no OAuth App.
+The Lambda proxy stack
+`adamdaniel-ai-oauth-proxy` still brokers the handshake, and the editor is served from
+`https://admin.adamdaniel.ai` (`cms.admin_origin` in `_config.yml`). Rollout record and
+the permission set: cms-platform's
+[`docs/ADMIN-AUTH-SECURITY.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/ADMIN-AUTH-SECURITY.md#github-app-sign-in-516).
 
 **`admin/` is GEM-DELIVERED (do not re-vendor the machinery).** The Decap admin UI and its `config*.base.yml` templates ship inside the `cms-platform-theme` gem (pinned in `Gemfile` / `platform.lock`), whose render hook copies them into `_site/admin/` at build time; this repo tracks only the site-owned seam, `admin/collections.site.yml` (with its template `admin/collections.site.yml.example`), and the e2e harness lives in the platform too (this repo tracks no `e2e/`). Change the admin UI in **cms-platform** and ship a release — the sync path is a gem bump landed by **`platform-bump.yml`**. A re-vendored copy would shadow the gem and silently drift; anything below that references in-repo `admin/config*.yml` or `e2e/cms-*.spec.js` describes the platform-owned source of truth, not files you edit here. → read `docs/CMS-ADMIN.md` § "`admin/` is gem-delivered" first.
 
@@ -61,12 +70,12 @@ mapping".
 
 Progressive-disclosure docs — read the relevant one before working in that area; this file stays a map, not the territory.
 
-- [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md) — read when adding/changing a GitHub Actions workflow, debugging a required-status-check, or touching the failure-comment / recursion-gate composite actions.
+- [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md) — read when adding/changing a GitHub Actions workflow or its path filter, working out where a cron lives, or debugging a required status check; it holds this site's trigger table and caller values and points to cms-platform for the machinery.
 - [`docs/CMS-ADMIN.md`](docs/CMS-ADMIN.md) — read when changing a Decap collection/field, the live-preview machinery, the posts-list dashboard, mobile admin CSS, or the HTML-embed widget seam.
 - [`docs/CI-INVARIANTS.md`](docs/CI-INVARIANTS.md) — read before touching a prod publish loop, a deploy-wait, or any required check that asserts a `main`-state invariant.
-- [`docs/TESTING.md`](docs/TESTING.md) — read when adding a test, debugging a flaky e2e run, or deciding which spec/project a new test belongs in.
+- [`docs/TESTING.md`](docs/TESTING.md) — read when adding a test or running the harness against this site: the site-owned build verifier and script tests, the UI-test boundary, sandbox notes, and where cms-platform documents the Playwright suite.
 - [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) — editor-facing walkthrough of the CMS for someone using it for the first time.
-- [`docs/CONTRIBUTOR_CAPABILITIES.md`](docs/CONTRIBUTOR_CAPABILITIES.md) — maps documented contributor capabilities to the e2e spec that proves each one.
+- [`docs/CONTRIBUTOR_CAPABILITIES.md`](docs/CONTRIBUTOR_CAPABILITIES.md) — maps documented contributor capabilities to the platform e2e spec that proves each one.
 - [`docs/SKILLS.md`](docs/SKILLS.md) — read when adding a "see also the **X** skill" pointer, regenerating `skills.lock`, or working out which bundle a skill ships in.
 - [`docs/decisions/`](docs/decisions/) — ADRs for non-obvious, load-bearing decisions; read the README there for the format and when to add one.
 
@@ -106,22 +115,19 @@ npx playwright test --project chromium-desktop-1080 # single project (public lan
 npx playwright test glow-banding.spec.js           # single test file
 ```
 
-**The admin (`@admin-read` / `@admin-write`) lane needs three workarounds in a
-sandboxed / Claude-Code-web session**, none of which CI hits: an untrusted egress
-CA that stops the Decap bundle loading (a throwaway `ignoreHTTPSErrors` config in
-`.cms-platform/e2e`), an unrehashed rbenv `jekyll` shim (build with the full-path
-binary, start `serve` + `decap-server` by hand), and WebKit's missing `.so`s
-(`npx playwright install-deps webkit`). → `docs/TESTING.md` § "Sandboxed-shell
-gotchas for the admin e2e lane" for the exact commands.
+**The admin (`@admin-read` / `@admin-write`) lane needs two workarounds in a
+sandboxed / Claude-Code-web session**, neither of which CI hits: an unrehashed rbenv
+`jekyll` shim (build with the full-path binary, start `serve` + `decap-server` by
+hand), and WebKit's missing `.so`s (`npx playwright install-deps webkit`). →
+`docs/TESTING.md` § "Sandboxed-shell gotchas for the admin e2e lane" for the exact
+commands.
 
 ## GitHub Actions secrets
 
+The AWS deploy secrets (`AWS_ROLE_ARN`, `AWS_PREVIEW_ROLE_ARN`, `PRODUCTION_CLOUDFRONT_ID`, `PREVIEW_CLOUDFRONT_ID`), `CMS_E2E_PAT`, the CMS automation App and the repository variables are provisioned the same way on every platform site: read cms-platform's [`docs/CONSUMER-PROVISIONING.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/CONSUMER-PROVISIONING.md) (including its "Deploy roles" and "`CMS_E2E_PAT`" sections) rather than a copy here. This table keeps only what is specific to this site.
+
 | Secret | Source | Used by |
 | --- | --- | --- |
-| `AWS_ROLE_ARN` | bootstrap stack output | deploy-production.yml, deploy-preview.yml |
-| `PRODUCTION_CLOUDFRONT_ID` | bootstrap stack output | deploy-production.yml |
-| `PREVIEW_CLOUDFRONT_ID` | bootstrap stack output | deploy-preview.yml |
-| `CMS_E2E_PAT` | fine-grained PAT, host repo only | the real-network CMS loop specs (`e2e/cms-publish-loop*.spec.js`, `e2e/cms-delete-published.spec.js`, `e2e/cms-delete-published-preview.spec.js`), which drive the full Decap → cms PR → auto-merge → deploy → public-URL loop. Token permissions and why each one is needed: `docs/WORKFLOWS.md` § "`CMS_E2E_PAT` — scope and why" |
 | `MASTODON_ACCESS_TOKEN` | hachyderm.io → Preferences → Development → New application, scopes `profile` + `read:statuses` + `write:statuses` (`read:statuses` is what the duplicate check needs; without it the leg fails with an `::error::`) | the platform's `cross-post.yml` reusable, via this repo's thin caller of the same name. Optional: unset prints a `::warning::` and skips the Mastodon leg (exit 0) rather than failing the run; the Substack Markdown artifact is still produced |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn developer portal token generator (app on a Company Page, products Share on LinkedIn + Sign In with LinkedIn using OpenID Connect), scopes `openid profile w_member_social`; lives 60 days, no refresh | the same `cross-post.yml` caller's LinkedIn leg. Optional: unset skips the leg with a `::warning::`. Record its mint date in the repo **variable** `LINKEDIN_TOKEN_MINTED` (YYYY-MM-DD); the weekly scheduled run goes red from day 50. Rotation: the platform's `docs/CROSS-POSTING.md` § "Rotating the LinkedIn token" |
 
@@ -137,30 +143,46 @@ gotchas for the admin e2e lane" for the exact commands.
 | CloudFront (preview) | see bootstrap stack output `PreviewDistributionId` |
 | Production URL | `https://adamdaniel.ai` |
 | Preview URL | `https://preview-pr${N}.adamdaniel.ai` |
-| IAM role | `adamdaniel-ai-github-actions` |
+| IAM role (production deploy) | `adamdaniel-ai-github-actions` (secret `AWS_ROLE_ARN`) |
+| IAM role (preview deploy and visual regression) | `adamdaniel-ai-github-actions-preview` (secret `AWS_PREVIEW_ROLE_ARN`; the preview callers fall back to `AWS_ROLE_ARN` until it is set) |
 | OAuth proxy stack | `adamdaniel-ai-oauth-proxy` |
 
 **Bootstrap template is PLATFORM-OWNED (do not re-vendor it).** The
 CloudFormation template is the single source of truth in **cms-platform**;
 `infrastructure/bootstrap/deploy.sh` here is a thin wrapper that reads
 `platform_repo` + `platform_ref` from `platform.lock`, checks the platform out
-into `.cms-platform/`, exports this site's params and delegates. **The wrapper
-exports `CREATE_APEX_DNS_RECORDS=true`** — adamdaniel.ai's apex/www A-records are
-STACK-MANAGED but the platform template gates them on `CreateApexDnsRecords`
-(default `false`), so without that export a redeploy would DELETE the live apex
-DNS and take the site offline; do NOT drop it (incident record: `docs/WORKFLOWS.md`, "Bootstrap infrastructure is
-platform-owned"). **It also exports `ADMIN_CSP_MODE=enforce`** (default; the admin CSP
-is enforced) — the platform script defaults to `report-only`, so
-without that export a plain redeploy silently reverts the live CSP to warn-only; roll back
-with `ADMIN_CSP_MODE=report-only bash infrastructure/bootstrap/deploy.sh`. **And it defaults
-`ADMIN_DOMAIN` to `admin.<apex>`**, the editor's own host (`cms.admin_origin` in `_config.yml`):
-the first redeploy with it creates that host and turns `<apex>/admin` into a redirect, so the
-OAuth proxy must already list the admin origin; without the default a redeploy would ask to
-remove the host. Roll back with `ADMIN_DOMAIN= bash infrastructure/bootstrap/deploy.sh`. (The wrapper does
-not source `site-params.env`, so cms-platform's `docs/ADMIN-AUTH-SECURITY.md` step 4 does not
-apply here.) Regression test: `bash scripts/test-bootstrap-deploy-wrapper.sh`. A bootstrap-infra fix is made **once in cms-platform**
-and flows here on the next `platform_ref` bump — never apply it locally. → read
-`docs/WORKFLOWS.md` § "Bootstrap infrastructure is platform-owned".
+into `.cms-platform/`, exports this site's params and delegates. A bootstrap-infra
+fix is made **once in cms-platform** and flows here on the next `platform_ref` bump
+— never apply it locally. The wrapper pins or defaults these, and a redeploy
+without them is harmful:
+
+- **`CREATE_APEX_DNS_RECORDS=true`.** adamdaniel.ai's apex/www A-records are
+  STACK-MANAGED but the platform template gates them on `CreateApexDnsRecords`
+  (default `false`), so without that export a redeploy would DELETE the live apex
+  DNS and take the site offline. Do NOT drop it.
+- **`ADMIN_CSP_MODE=enforce`** (default; the admin CSP is enforced). Unset, the
+  platform script keeps the deployed stack's mode; the wrapper's default states
+  the live mode here and covers a recreated stack, which would otherwise get
+  `report-only`. Roll back with
+  `ADMIN_CSP_MODE=report-only bash infrastructure/bootstrap/deploy.sh`.
+- **`ADMIN_DOMAIN` defaults to `admin.<apex>`**, the editor's own host (it exists;
+  `cms.admin_origin` in `_config.yml`, and `<apex>/admin` redirects to it). The
+  platform script re-sends every parameter, so without the default a redeploy would
+  ask CloudFormation to REMOVE the admin distribution, certificate and record. Do
+  NOT drop it. Roll back with `ADMIN_DOMAIN= bash infrastructure/bootstrap/deploy.sh`.
+- **`CREATE_OIDC_PROVIDER=false`.** The `adamdaniel-ai-bootstrap` stack does not
+  own this account's GitHub OIDC provider:
+  [aws-estate](https://github.com/Adam-S-Daniel/aws-estate/blob/main/docs/access-strategy.md)'s
+  `github-oidc-provider` stack holds it, retained on delete, as jodidaniel.com's
+  wrapper also pins. Setting it to `true` would ask the stack to
+  create a second provider for the same URL, which IAM refuses, so the deploy fails
+  without changing anything.
+
+The stack makes two deploy roles, one for production and one for previews (table
+above; cms-platform's `docs/CONSUMER-PROVISIONING.md`, "Deploy roles"). The wrapper
+does not source `site-params.env`, so cms-platform's `docs/ADMIN-AUTH-SECURITY.md`
+step 4 does not apply here. Regression test for the wrapper's exports:
+`bash scripts/test-bootstrap-deploy-wrapper.sh`.
 
 ## Content model
 
@@ -172,11 +194,11 @@ The `/preview/` WYSIWYG surface, the posts-list dashboard (live-url banner, publ
 
 ## Analytics
 
-Real-user monitoring is via Amazon CloudWatch RUM, deployed as a sibling CloudFormation stack `adamdaniel-ai-rum` (see `infrastructure/rum/`). The Jekyll snippet in `_includes/analytics/cloudwatch-rum.html` is a no-op unless **both** `JEKYLL_ENV=production` AND `site.analytics.cloudwatch_rum.app_monitor_id` are set, so local `jekyll serve` and PR previews stay silent. Identity-pool / app-monitor IDs are non-sensitive (visible in the rendered page source) so they live in `_config.yml`, not GitHub secrets. The automated check is platform-owned: cms-platform's `e2e/analytics-rum-client-vendored.test.js` hashes the vendored RUM client and runs the include's loader; nothing in this repo's tree tests it. Full deploy + tuning notes: [`ANALYTICS_SETUP.md`](ANALYTICS_SETUP.md).
+Real-user monitoring is via Amazon CloudWatch RUM, deployed as a sibling CloudFormation stack `adamdaniel-ai-rum` (see `infrastructure/rum/`). The Jekyll snippet in `_includes/analytics/cloudwatch-rum.html` is a no-op unless **both** `JEKYLL_ENV=production` AND `site.analytics.cloudwatch_rum.app_monitor_id` are set, so local `jekyll serve` and PR previews stay silent. Identity-pool / app-monitor IDs are non-sensitive (visible in the rendered page source) so they live in `_config.yml`, not GitHub secrets. The automated check is platform-owned: cms-platform's `e2e/analytics-rum-client-vendored.test.js` hashes the vendored RUM client and runs the include's loader; nothing in this repo's tree tests it. Full deploy + tuning notes: [`ANALYTICS_SETUP.md`](ANALYTICS_SETUP.md). The cookieless visitor analytics at `/admin/analytics/` (the `analytics-api` and `analytics` stacks, the `analytics-rollup` and `analytics-stacks` workflows, `cms.analytics` in `_config.yml`) is a separate, platform-owned system: read cms-platform's [`docs/SITE-ANALYTICS.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/SITE-ANALYTICS.md).
 
 ## Code quality
 
-**There is no lint toolchain in this repo, by decision.** It has no root `package.json` (eslint, prettier, stylelint, markdownlint-cli2, a second `@playwright/test` beside the harness's), no lockfile and no matching configs. Every reusable's `npm ci` runs in the platform's `.cms-platform/e2e` against *its* lockfile, so nothing in CI would install a root one: its Dependabot security jobs could not resolve (`docs/WORKFLOWS.md` records the case), and root `npx playwright` would resolve a different `@playwright/test` than the harness config it is handed. Don't re-add one; the platform's **code-quality** skill is the reference if a lint is ever wanted here again.
+**There is no lint toolchain in this repo, by decision.** It has no root `package.json` (eslint, prettier, stylelint, markdownlint-cli2, a second `@playwright/test` beside the harness's), no lockfile and no matching configs. Every reusable's `npm ci` runs in the platform's `.cms-platform/e2e` against *its* lockfile, so nothing in CI would install a root one: its Dependabot security jobs could not resolve (`docs/TESTING.md` records the case), and root `npx playwright` would resolve a different `@playwright/test` than the harness config it is handed. Don't re-add one; the platform's **code-quality** skill is the reference if a lint is ever wanted here again.
 
 **Line width — 100 columns, house-wide.** The formatters that reflow code are all platform-side now — Prettier (`printWidth: 100`), Ruff (`line-length = 100`), RuboCop (`Layout/LineLength: Max: 100`) — and `.editorconfig` here carries `max_line_length = 100` as the editor hint. **Markdown and YAML opt out** (prose, long URLs/tables and workflow `${{ }}` expressions run longer by nature). When adding a new code language, set its formatter's width to 100 too.
 
@@ -194,15 +216,15 @@ Every workflow that triggers on `pull_request` or `push` must filter on its sali
 
 - **Validate workflow / composite-action YAML before committing.** Quote `description` and other string values that contain special characters, and parse the file with the [`yaml`](https://www.npmjs.com/package/yaml) library or `yamllint` before committing — never eyeball it. (Complements the parser rule under Code quality, which governs how tests/scripts *read* these files at runtime.)
 
-- **No `actions.lock` in this repo — do not add one** ([ADR 0024](https://github.com/Adam-S-Daniel/_agent-guidance/blob/main/docs/decisions/0024-actions-pin-through-lockfiles.md)). The fleet guidance's "Pinning GitHub Actions" section names the lockfile form, but cms-platform and both its consumers stay on full SHAs: actionlint and `gh actions-lock --verify` both reject the platform's local-action refs, and every workflow here calls into the platform. cms-platform's [`AGENTS.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/AGENTS.md), section "No `actions.lock` here or in either consumer", has the detail.
+- **No `actions.lock` in this repo — do not add one** ([ADR 0024](https://github.com/Adam-S-Daniel/_agent-guidance/blob/main/docs/decisions/0024-actions-pin-through-lockfiles.md)). The fleet guidance's "Pinning GitHub Actions" section names the lockfile form, but cms-platform and both its consumers stay on full SHAs (a cross-repo ref to a cms-platform reusable is the exception: it stays on cms-platform's release tag, `@vX.Y.Z`, never a SHA): actionlint and `gh actions-lock --verify` both reject the platform's local-action refs, and every workflow here calls into the platform. cms-platform's [`AGENTS.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/AGENTS.md), section "No `actions.lock` here or in either consumer", has the detail.
 
 ## Workflows
 
-Every workflow's trigger, jobs, required-secrets, and the full `main` branch-protection required-status-check topology — deploy-production/preview, the CMS editorial workflow (and the persistent "adding labels" dialog it can trigger), visual-regression, the real-network publish-loop family, sweep-stale-cms-prs, auto-resolve-newline-conflict, dependabot-auto-merge, e2e-tests, secrets-scan, plus branch hygiene and how to read a PR diff after a squash-merge. → read `docs/WORKFLOWS.md` before adding a workflow, changing branch protection, or triaging a stuck/failing CI run; see also the **cms-stuck-pr-triage**, **editorial-label-audit**, **post-failure-comment**, and **platform-release-and-bump** skills.
+Every workflow is a thin caller of a cms-platform reusable. `docs/WORKFLOWS.md` has this site's trigger and salient-paths table, the note that **no workflow has an `on: schedule` (the crons are in `.github/scheduler.yml`)**, the values each caller supplies, and the pointers to cms-platform for branch protection (the live `main` ruleset is `consumer-main` in cms-platform's `repo-settings.yml`), the loops and the composites. → read `docs/WORKFLOWS.md` before adding a workflow, changing branch protection, or triaging a stuck/failing CI run; see also the **cms-stuck-pr-triage**, **editorial-label-audit**, **post-failure-comment** and **platform-release-and-bump** skills. A green `e2e / e2e` on a docs-only or content-only PR can mean the job reported success without running a test, by design (cms-platform's `docs/CI-INVARIANTS.md`, "A required context has one publisher").
 
 ## E2E testing
 
-The 10-project browser/viewport matrix (public-page lane + admin lane), tag-based project routing (`@admin-write`/`@admin-read`), the custom `e2e/base.js` fixture, and CI harness mechanics (sandboxed-shell gotchas, the Playwright browser-download CDN allowlist, per-project worker counts). → read `docs/TESTING.md` before writing a new e2e test or debugging a matrix/tag-routing failure; see also the **browser-testing** skill.
+This repo tracks no specs. The 10-project browser/viewport matrix (public-page lane + admin lane), tag-based project routing (`@admin-write`/`@admin-read`), the custom `e2e/base.js` fixture and the CI harness mechanics are cms-platform's: its `docs/CONTRIBUTING.md`, `docs/CONSUMER-COMPATIBILITY.md` and `docs/E2E-PARALLELISM.md`, and the **browser-testing** skill. → read `docs/TESTING.md` for what this repo owns and for the sandbox notes before running the harness here.
 
 ## Failure-comment composite action
 
@@ -250,18 +272,3 @@ hook is a deliberate no-op.
 → read `docs/SKILLS.md` before adding a skill pointer or regenerating the lock;
 it maps every "see also the **X** skill" pointer here to the bundle that ships it
 (including `workflow-path-audit`, which ships in the `adam-coding-anywhere` bundle).
-
-## A green `e2e / e2e` is not proof the real e2e lane ran
-
-- **On a mixed PR — one touching both a code path and an ignored path — treat a
-  green `e2e / e2e` as unverified until you have watched the real run finish.**
-  Two workflows emit that context: the heavy `e2e-tests.yml` and the
-  instant-green `e2e-stub.yml`, whose positive `paths:` byte-mirrors the real
-  caller's `paths-ignore:`, so a mixed PR fires **both**. Branch protection keys
-  on the context NAME, not on which workflow produced it, so the stub can
-  satisfy the context before the real run's check-run exists
-  (`docs/CI-INVARIANTS.md`).
-- **So: when a mixed PR merges, watch the real run to completion**
-  (`gh run watch <run-id>`) and fix forward on `main` if it goes red — don't walk
-  away on the merge notification. → `docs/CI-INVARIANTS.md` § "A green
-  `e2e / e2e` is not proof the real e2e lane ran".

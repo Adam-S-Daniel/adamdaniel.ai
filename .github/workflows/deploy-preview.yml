@@ -1,6 +1,6 @@
 # Thin caller — copied into a site repo as `.github/workflows/deploy-preview.yml`.
 # Owns the PR trigger + paths-ignore + run-name; delegates build/deploy/teardown
-# to the platform's reusable workflow. Keep `platform_ref` equal to the `@<sha>`
+# to the platform's reusable workflow. Keep `platform_ref` equal to the `@<tag>`
 # pin so the helper scripts match the workflow version.
 name: Deploy Preview
 run-name: >-

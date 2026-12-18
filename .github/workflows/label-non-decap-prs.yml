@@ -4,7 +4,7 @@
 # (and the all-PR backfill) to the platform's reusable workflow. The Decap
 # branch convention the labeller keys off lives in the platform repo — this
 # caller only supplies the triggers. Keep `platform_ref` equal to the
-# `@<sha>` pin on the `uses:` line.
+# `@<tag>` pin on the `uses:` line.
 name: Label non-Decap PRs
 run-name: >-
   ${{ github.event_name == 'pull_request'
