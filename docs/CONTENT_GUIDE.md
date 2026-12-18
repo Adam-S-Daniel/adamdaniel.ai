@@ -7,24 +7,27 @@ GitHub for the initial sign-in — everything else happens inside the editor.
 
 ## 1. Sign in
 
-1. Go to <https://adamdaniel.ai/admin/>.
+1. Go to <https://admin.adamdaniel.ai/>. (The old `adamdaniel.ai/admin/` address redirects there.)
 2. Click **Login with GitHub** and authorize the app.
 
 That's the only time you'll touch GitHub. From here on you work inside the
 CMS shell.
 
-## 2. The four collections
+## 2. The collections
 
-The left sidebar shows everything you can edit. All four are folder
-collections — you can **create**, **edit**, and **delete** entries in
+The left sidebar shows everything you can edit. Each is a folder
+collection — you can **create**, **edit**, and **delete** entries in
 each from the CMS UI:
 
 | Collection | What it holds | When to use it |
 | --- | --- | --- |
 | **Posts** | Blog articles in `_posts/` | Anything dated; goes on `/blog/` |
 | **Tags** | Tag descriptions in `_tags/` | Optional — only needed if you want a description on a tag's archive page |
-| **Projects** | Portfolio entries in `_projects/` | Featured work shown on `/projects/` |
 | **Pages** | Static pages in `pages/` | About Me, Contact, plus any new pages you create |
+| **Tools** | Interactive tools in `_tools/` | Small self-contained apps shown at `/tools/` |
+
+There is no Projects collection in the sidebar: the site's Projects section
+is switched off, so a project entry would render nowhere.
 
 ## 3. Write a blog post
 
@@ -105,10 +108,7 @@ browser tab and snap it next to the editor. Every time you hit **Save**,
 that tab updates within a frame and renders the post with the actual
 `_layouts/post.html` — the same template the live site uses.
 
-For other collections:
-
-- Projects: `/preview/?collection=projects`
-- Pages: `/preview/?collection=pages`
+For Pages, open `/preview/?collection=pages`.
 
 The body field's hint reminds you of these URLs while you write.
 
@@ -192,23 +192,29 @@ any tag string; the site auto-generates archive pages for all of them.
 Fields: **Name** (the human label, e.g. "Machine Learning"),
 **Description** (one or two sentences, shown on `/tags/<slug>/`).
 
-### Projects collection
+### Tools collection
 
-For portfolio cards on `/projects/`. Fields:
+For the interactive tools at `/tools/`. Fields:
 
-- **Title** — project name.
-- **Technology / Stack** — short string, e.g. `Python · LangChain · FastAPI`.
-- **Project URL** — live demo or GitHub repo.
-- **Featured** — toggle on to also surface the project on the homepage.
-- **Images** — gallery of screenshots/demo shots (uses the same
-  date-bucketed media folder as posts).
-- **Description** — Markdown, full project write-up.
+- **Hidden** — same switch as posts; on keeps the tool off the site.
+- **Title** — the tool's name.
+- **URL slug** — lowercase letters, numbers and dashes; becomes
+  `/tools/<slug>/`.
+- **Description** — one line shown on the Tools index and the page header.
+- **Featured** — toggle on to sort the tool to the top of the Tools index.
+- **Embed source path** — required; the path to the app, e.g.
+  `/assets/tools/<slug>/`. A tool without one publishes as an empty page.
+- **Source URL** — optional link to the tool's source repository.
+- **Body** — context shown below the embed.
 
-Same Save-to-PR flow as posts.
+The app itself is not uploaded through the CMS; it is added to the
+repository under `assets/tools/<slug>/`, and a tool synced from its own
+repository must not be hand-edited here (see "Tools section" in
+[`CMS-ADMIN.md`](CMS-ADMIN.md#tools-section)).
 
 ### Pages collection
 
-For one-off static pages outside the blog/projects flow. Click
+For one-off static pages outside the blog flow. Click
 **Pages → New Page** to create one. Fields:
 
 - **Hidden** — same switch as posts, first in the form; on keeps the
@@ -297,7 +303,7 @@ freely. Each Save lands as a real `_posts/<slug>.md` (or
 `_tags/<slug>.md`, etc.) on disk. When you're done:
 
 ```bash
-git add _posts/ _tags/ _projects/ pages/  # whichever you touched
+git add _posts/ _tags/ _tools/ pages/  # whichever you touched
 git commit -m "publish: <what you wrote>"
 git push origin main                      # the deploy workflow takes it from here
 ```
