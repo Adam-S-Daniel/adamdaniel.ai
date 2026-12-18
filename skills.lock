@@ -1,6 +1,6 @@
 {
   "registry": "Adam-S-Daniel/adam-agentskills",
-  "ref": "fce4f5a2cfbb9cbf3487eff465225a35fe50920a",
+  "ref": "a3a3e069d3de3ad0847e763f7a202077c6fbdc17",
   "bundles": [
     "adam-anything-anywhere",
     "adam-coding-anywhere"
@@ -8,7 +8,7 @@
   "sources": [
     {
       "registry": "Adam-S-Daniel/cms-platform",
-      "ref": "7b53c1401bd226d7aa2871ecb5b0d05746226f31",
+      "ref": "fe8a5142e6539992e78a13f05e3fb974bfef40d4",
       "bundles": [
         "cms-platform"
       ],
@@ -17,7 +17,7 @@
   ],
   "skills": {
     "adam-anything-anywhere/finding-unknowns": "sha256:de8ba4767b859db1109a6b866de913674f0d876205bd5293a55cdc55600f6a36",
-    "adam-anything-anywhere/scheduled-task-setup": "sha256:8affaf344e65173b19c0dd281b34d823dce856d67c531263171f4b8e10aab59d",
+    "adam-anything-anywhere/scheduled-task-setup": "sha256:b379fbc17bedc1a006371157ed9888a82376f3267bb7b89e1760dcefd3a13d10",
     "adam-anything-anywhere/writing-adrs": "sha256:9dd694d2e39318ec5b3ff763c475a0ea2de3dc4eb1323ca9fdb4bd85fccbdb02",
     "adam-coding-anywhere/audit-by-tracing": "sha256:16a708ce5447562692074fab63344fbc69b69cad27af9a26ede66e275dcc8674",
     "adam-coding-anywhere/ci-job-performance": "sha256:83c331183416eeca814fc5608a93439d29e37d12580e3d32be7330cb3491a48d",
@@ -28,17 +28,17 @@
     "adam-coding-anywhere/review-bash-ci-reliability": "sha256:fc025b6ccc11282445b6ce1a465b1e80e2fbcbca3cbb66fc9ee1cdfce04dfe2c",
     "adam-coding-anywhere/skills-doctor": "sha256:ec87d6bfa64268bca0231d55ebf892d8daecd62250c40af2784de1e79f821b24",
     "adam-coding-anywhere/vendor-release-impact-issues": "sha256:7c29bc5f0dc5f34ce510d9a98381d97eb6aa5528e28d903dbd8c304a12b10af1",
-    "adam-coding-anywhere/workflow-path-audit": "sha256:14a34e175ffb1e2ce205a68949987fadd97a4f244fe8c6ae53dda35f7ee22f03",
-    "cms-platform/admin-config-render": "sha256:aeaed72e1376a249a11be21b222ab35611c8708076e4087848cdf4d68ebbdfea",
-    "cms-platform/aws-bootstrap": "sha256:5ed26a19396a40e6966adc4881d7e01dc8fca46a79e044070a31db2dcff70920",
-    "cms-platform/browser-testing": "sha256:b4bd29b37750b290a51648a6a561e9e2bc11662d9f85e2833f875086df2dfbc4",
-    "cms-platform/ci-watcher-loops": "sha256:caf67b1c6db20d2d68b8286cbd83e7fd21686f37bc94ce79539adf3e9424bd5e",
-    "cms-platform/cms-stuck-pr-triage": "sha256:d769bce8d3203cf03cf7e0496a18b6f54e34374fb5a282de6c7239be9d762e85",
-    "cms-platform/code-quality": "sha256:6ea0a23b48dc7488bbc2e1f804b8ea823ea13eeff826318d66b34134ef680fb7",
+    "adam-coding-anywhere/workflow-path-audit": "sha256:3d187a6fabb6ef4902def03a8537dc70bc7014239c831cdf2c60735ce447eeb4",
+    "cms-platform/admin-config-render": "sha256:81b0daa0db1124c08ec0a811c35b66cf461a66651bc77350df0cea0b58c267c3",
+    "cms-platform/aws-bootstrap": "sha256:3933a7abb73e99d91868cb2ec8b875955bc8f54a443133bade368f13e91633a9",
+    "cms-platform/browser-testing": "sha256:b1fdedc4b0867e0e90ad55812cd438bc9601485e279aaf4e103364822857a44e",
+    "cms-platform/ci-watcher-loops": "sha256:e322e088522ea38369eaaa4cd63bb8a63e1a66a7954a4c62e0a1b8406cb8cc7e",
+    "cms-platform/cms-stuck-pr-triage": "sha256:ee800069903079c5e872761e632a7591c53e32bbbcc8024056cfae771b503f95",
+    "cms-platform/code-quality": "sha256:c7b7d7fce2ec84b9f762670ddfd8161f14168337fb2a02f9c7b382b942782573",
     "cms-platform/editorial-label-audit": "sha256:b97df47d7399768926ce418fbc75803c2dd9fabfd6e8b4931d73e8c0b6a643d2",
-    "cms-platform/platform-release-and-bump": "sha256:637f6776120116d3ef0b1f9ece4a3ca295c4c13d49fc0d90063604d2108e7fb1",
-    "cms-platform/post-failure-comment": "sha256:57f5f1839670921a145482b0a46082497192fff9e7c99e81337d3a3d4f399c1b",
+    "cms-platform/platform-release-and-bump": "sha256:2b1df1f54061f96ed83469c5fb2f24ca39541661f763ef98beb467bf8a9fbbd2",
+    "cms-platform/post-failure-comment": "sha256:9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
     "cms-platform/preview-environments": "sha256:91521ccd8308140b818a726c4a9cd8070cf14b8b4061bd99badf6e8ec3a3003d"
   },
-  "generated_from": "fce4f5a2cfbb9cbf3487eff465225a35fe50920a"
+  "generated_from": "a3a3e069d3de3ad0847e763f7a202077c6fbdc17"
 }
