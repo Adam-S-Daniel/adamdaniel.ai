@@ -24,9 +24,11 @@
 #
 # One-time setup that creates (via the platform template):
 #   1. S3 bucket for CloudFormation/SAM deployment artifacts
-#   2. GitHub OIDC identity provider in AWS IAM
-#   3. IAM role for GitHub Actions (assumed via OIDC — no long-lived keys)
-#   4. ACM certs + preview/production CloudFront distributions + Route53 records
+#   2. Two IAM roles for GitHub Actions, assumed via OIDC (no long-lived keys):
+#      adamdaniel-ai-github-actions (production deploy) and
+#      adamdaniel-ai-github-actions-preview (preview deploy)
+#   3. ACM certs + preview/production CloudFront distributions + Route53 records
+# The GitHub OIDC identity provider itself is NOT created here (see below).
 #
 # Prerequisites:
 #   • AWS CLI v2  (aws --version)
