@@ -8,9 +8,9 @@ permissions:
   pull-requests: write
 jobs:
   sync:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/dev-hooks-sync.yml@v0.1.238
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/dev-hooks-sync.yml@135dbb3cc5b42b0b86a986736bbe62737bc4883a
     with:
-      platform_ref: v0.1.238
+      platform_ref: 135dbb3cc5b42b0b86a986736bbe62737bc4883a
     secrets:
       # So the sync PR triggers this repo's CI: the CMS automation App's private
       # key, with vars.CMS_AUTOMATION_APP_ID set on this repo. The only credential
