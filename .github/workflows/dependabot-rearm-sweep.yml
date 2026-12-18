@@ -23,10 +23,10 @@ permissions:
 
 jobs:
   rearm:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/dependabot-rearm-sweep.yml@v0.1.237
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/dependabot-rearm-sweep.yml@d4c2831de830d2f0020709c9275d4df0d81186ba
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' && fromJSON(inputs.dry_run) || false }}
-      platform_ref: v0.1.237
+      platform_ref: d4c2831de830d2f0020709c9275d4df0d81186ba
     secrets:
       # Optional. The CMS automation App's private key (with
       # vars.CMS_AUTOMATION_APP_ID set on this repo). Without it a BEHIND

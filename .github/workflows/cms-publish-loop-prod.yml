@@ -44,9 +44,9 @@ permissions:
 
 jobs:
   prod-loop:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-publish-loop-prod.yml@v0.1.237
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-publish-loop-prod.yml@d4c2831de830d2f0020709c9275d4df0d81186ba
     with:
       # Pin to the SAME ref as the `uses:` pin above so the harness matches.
-      platform_ref: v0.1.237
+      platform_ref: d4c2831de830d2f0020709c9275d4df0d81186ba
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
