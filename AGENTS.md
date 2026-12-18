@@ -160,8 +160,10 @@ without them is harmful:
   STACK-MANAGED but the platform template gates them on `CreateApexDnsRecords`
   (default `false`), so without that export a redeploy would DELETE the live apex
   DNS and take the site offline. Do NOT drop it.
-- **`ADMIN_CSP_MODE=enforce`** (default; the admin CSP is enforced). The platform script defaults to `report-only`, so without the export
-  a plain redeploy silently reverts the live CSP to warn-only. Roll back with
+- **`ADMIN_CSP_MODE=enforce`** (default; the admin CSP is enforced). Unset, the
+  platform script keeps the deployed stack's mode; the wrapper's default states
+  the live mode here and covers a recreated stack, which would otherwise get
+  `report-only`. Roll back with
   `ADMIN_CSP_MODE=report-only bash infrastructure/bootstrap/deploy.sh`.
 - **`ADMIN_DOMAIN` defaults to `admin.<apex>`**, the editor's own host (it exists;
   `cms.admin_origin` in `_config.yml`, and `<apex>/admin` redirects to it). The

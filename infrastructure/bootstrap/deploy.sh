@@ -129,10 +129,10 @@ export CREATE_OIDC_PROVIDER=false
 # on CreateApexDnsRecords (DEFAULT false, for pre-go-live sites). Force it true so a
 # redeploy never deletes the production apex/www DNS (would take the site offline).
 export CREATE_APEX_DNS_RECORDS="${CREATE_APEX_DNS_RECORDS:-true}"
-# The admin CSP has been ENFORCED since 2026-10-05. The platform deploy.sh defaults
-# ADMIN_CSP_MODE to `report-only`, so without this export a plain redeploy would
-# silently revert the live CSP to warn-only. This wrapper does not source
-# site-params.env, so the default lives here. Roll back with
+# The admin CSP has been ENFORCED since 2026-10-05. Unset, the platform deploy.sh
+# keeps the deployed stack's AdminCspMode; only a new stack gets `report-only`.
+# This default states the live mode here and covers a recreated stack. This
+# wrapper does not source site-params.env, so the default lives here. Roll back with
 # `ADMIN_CSP_MODE=report-only bash infrastructure/bootstrap/deploy.sh`.
 export ADMIN_CSP_MODE="${ADMIN_CSP_MODE:-enforce}"
 # The editor's own host (cms-platform#517; runbook: cms-platform
