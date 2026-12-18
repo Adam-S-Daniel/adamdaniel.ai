@@ -3,7 +3,7 @@ excerpt: "Fixture used by the cms-unpublish-republish spec. Never serves at a
   public URL until a test flips published: true; resets back to false in
   cleanup."
 robots: noindex,nofollow
-published: false
+published: true
 title: E2E Unpublish Canary
 date: 2024-01-02 00:00:00 +0000
 tags: []
