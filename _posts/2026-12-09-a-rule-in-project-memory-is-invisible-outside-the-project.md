@@ -7,11 +7,11 @@ tags:
 slug: a-rule-in-project-memory-is-invisible-outside-the-project
 test_fixture: false
 ---
-Claude’s [new project system](https://claude.com/resources/articles/projects-redesigned) really elevated my coding productivity. 
+Claude’s [new project system](https://claude.com/resources/articles/projects-redesigned) is a boon for me. It greatly decreases the number of interventions and agent-plumbing decisions I need to make when I delegate work to Claude Code that has a long horizon or broad reach.
 
-When people worry about AI memory, the worry is usually that it remembers too much. In my day-to-day use of Claude Code, the real risk runs the other way: a rule that sits only in project memory is invisible outside that project.
+However, functionality baked into it saves useful memories to a proprietary project/scoped store. I want the memories visible from outside the project—- and from outside Claude.
 
-Claude's project memory is good at what it does. A note saved in one project is retrieved in that project's threads, so the lesson sticks — there. Open a session in another project, or another repo, and that lesson simply doesn't exist. Nothing warns you. The agent that "knows" the rule and the agent that doesn't look exactly the same until the second one repeats the mistake.
+
 
 So I now move any rule that applies beyond one project into places every session gets: my central guidance file ([_agent-guidance](https://github.com/Adam-S-Daniel/_agent-guidance), installed into every session's user-level instructions), a skill, or — better, when a commit can show it — a git check or hook. (I [promised to write about that system](/blog/codex-auto-review-just-allowed-codex-to-kill-all-my-running-processes/) back in October; this is a first slice of it.)
 
