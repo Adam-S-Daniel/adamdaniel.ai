@@ -43,7 +43,7 @@ permissions:
 
 jobs:
   stacks:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/analytics-stacks.yml@v0.1.242
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/analytics-stacks.yml@45e5fb25629c1e3d4a63e7c12fae889544a4e34f
     with:
       allow_destructive: ${{ inputs.allow_destructive || false }}
     secrets:
