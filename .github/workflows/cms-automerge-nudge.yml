@@ -37,7 +37,7 @@ concurrency:
 
 jobs:
   nudge:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@v0.1.243
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@fae5f8f5d689f535101ed8115c91d2115af40503
     with:
       # Required-status-check contexts this site's branch protection
       # enforces — mirror cms-platform's `repo-settings.yml`
