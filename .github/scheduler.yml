@@ -128,3 +128,7 @@ warm-e2e-apt-cache.yml:
   # and keeps it well inside actions/cache's 7-day idle eviction.
   schedules:
     - cron: "37 2 * * *"
+
+site-stacks-check.yml:
+  schedules:
+    - cron: "31 9 * * *"
