@@ -1,13 +1,13 @@
 ---
-title: "A rule that lives only in project memory is invisible outside the project"
-slug: a-rule-in-project-memory-is-invisible-outside-the-project
+published: false
+title: A rule that lives only in project memory is invisible outside the project
 date: 2026-12-09 10:30:00 -0500
 tags:
   - ai
-published: false
+slug: a-rule-in-project-memory-is-invisible-outside-the-project
 test_fixture: false
 ---
-<!-- PLACEHOLDER DRAFT, not for publishing as is. Evidence notes at the bottom. -->
+Claude’s [new project system](https://claude.com/resources/articles/projects-redesigned) really elevated my coding productivity. 
 
 When people worry about AI memory, the worry is usually that it remembers too much. In my day-to-day use of Claude Code, the real risk runs the other way: a rule that sits only in project memory is invisible outside that project.
 
