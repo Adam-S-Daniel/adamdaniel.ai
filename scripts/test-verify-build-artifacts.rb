@@ -610,6 +610,15 @@ bad("the tool layout loses the phone open link (UX 21)",
       path = File.join(d, "_site/tools/claude-memory-map/index.html")
       File.write(path, File.read(path).gsub("tool-open-phone", "tool-open-gone"))
     }) { |_d| }
+bad("the tool layout stops carrying the address fragment onto its open links (#5921)",
+    /TOOL LINK HASH: \/tools\/claude-memory-map\/.*found 0/,
+    site: lambda { |d|
+      path = File.join(d, "_site/tools/claude-memory-map/index.html")
+      html = File.read(path)
+      stripped = html.sub("e.currentTarget.hash = location.hash;", "")
+      raise "case setup: the fragment carrier was not found in the built tool page" if stripped == html
+      File.write(path, stripped)
+    }) { |_d| }
 bad("the tool layout stops hiding the iframe under 700px (UX 21)",
     /TOOL PHONE: \/tools\/evals\/.*found false/,
     site: lambda { |d|

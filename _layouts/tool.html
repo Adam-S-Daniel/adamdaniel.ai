@@ -44,6 +44,23 @@ layout: default
       }
     </style>
     <a class="project-link tool-open-phone" href="{{ page.embed_src | relative_url | escape }}">Open {{ page.title | escape }} ↗</a>
+    {% comment %}
+      A tool can keep its state in the address fragment and mirror it into this page's
+      address with history.replaceState (the Claude Memory Map does), so a shared link
+      is /tools/<slug>/#state. Both Open links carry that fragment, or a link shared
+      from a desktop reopens the default state on a phone (#5921). replaceState fires no
+      hashchange, so the fragment is read when a link is about to be used, not at load.
+      A tool that keeps nothing in the address gets an empty fragment.
+      scripts/check-tool-open-links.js checks it in a real browser.
+    {% endcomment %}
+    <script>
+      (function () {
+        function carry(e) { e.currentTarget.hash = location.hash; }
+        document.querySelectorAll('.tool-open-phone, .tool-open-full').forEach(function (a) {
+          ['pointerdown', 'focus', 'click'].forEach(function (t) { a.addEventListener(t, carry); });
+        });
+      })();
+    </script>
     <div class="tool-embed" style="position: relative; left: 50%; width: min(1400px, 100vw - 3rem); transform: translateX(-50%);">
       <iframe
         src="{{ page.embed_src | relative_url | escape }}"

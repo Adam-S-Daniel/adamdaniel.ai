@@ -61,6 +61,14 @@ bump can trip.
 The tool layout also swaps the iframe for an "Open <title>" link under 700px (one
 scroller on a phone) and sizes the desktop frame to `100vh` minus the 3.5rem header; the
 verifier's `TOOL PHONE` and `TOOL FRAME` checks guard both (cases tagged `UX 21`).
+Both Open links carry the page's address fragment, read when a link is about to be
+used, because a framed tool can keep its state there (the Claude Memory Map mirrors it
+with `history.replaceState`, which fires no `hashchange`); without it a link shared from
+a desktop opens the default state on a phone (#5921). The verifier's `TOOL LINK HASH`
+check looks for the script's tokens; [scripts/check-tool-open-links.js](../scripts/check-tool-open-links.js)
+is the real-browser check (phone tap, desktop click and keyboard after an in-frame
+change). It is not a CI lane; serve a built `_site` and run
+`PLAYWRIGHT_MODULE=<harness>/e2e/node_modules/playwright node scripts/check-tool-open-links.js http://127.0.0.1:<port>`.
 
 The tool embed-stage declaration guard runs in the required
 [`site-verify / site-verify` job](../.github/workflows/site-verify.yml), which
