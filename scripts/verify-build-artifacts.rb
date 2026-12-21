@@ -968,6 +968,18 @@ model.select { |e| e[:kind] == :tools }.each do |tool|
             decls["height"].to_s.match?(/\Acalc\(100d?vh\s*-/)
         end
       end
+      # A tool can keep its state in the address fragment and mirror it into this page's
+      # address, so both Open links must carry the page's fragment when used, or a link
+      # shared from a desktop opens the default state on a phone (#5921). This only
+      # looks for the script's tokens; scripts/check-tool-open-links.js runs it in a browser.
+      carriers = dom.css("script").map(&:text).select do |js|
+        js.include?(".tool-open-phone") && js.include?(".tool-open-full") &&
+          js.include?("location.hash") && %w[pointerdown focus click].all? { |t| js.include?("'#{t}'") }
+      end
+      check("#{url} carries the page's address fragment onto its open links",
+            "TOOL LINK HASH: #{url} (#{rel}) has no inline script that copies location.hash onto " \
+            "a.tool-open-phone and a.tool-open-full on pointerdown, focus and click (found " \
+            "#{carriers.size}) — see _layouts/tool.html and issue #5921") { !carriers.empty? }
     end
     next if embed.match?(%r{\A([a-z][a-z0-9+.-]*:|//)}i) # external app: nothing to look up
 
