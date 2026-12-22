@@ -69,7 +69,7 @@ permissions:
 
 jobs:
   cross-post:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cross-post.yml@v0.1.247
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cross-post.yml@05c65daed298d420977fcf84c71aa38f62967e8a
     with:
       prod_url: https://adamdaniel.ai
       mastodon_instance: https://hachyderm.io
@@ -80,7 +80,7 @@ jobs:
       dry_run: ${{ inputs.dry_run || false }}
       visibility: ${{ inputs.visibility || 'public' }}
       targets: ${{ inputs.targets || 'all' }}
-      platform_ref: v0.1.247
+      platform_ref: 05c65daed298d420977fcf84c71aa38f62967e8a
     secrets:
       MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
       LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}

@@ -28,11 +28,12 @@ on:
 permissions:
   contents: read
   id-token: write
+  issues: write
 jobs:
   publish:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@v0.1.247
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@05c65daed298d420977fcf84c71aa38f62967e8a
     with:
-      platform_ref: v0.1.247
+      platform_ref: 05c65daed298d420977fcf84c71aa38f62967e8a
       only: ${{ inputs.only }}
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}

@@ -15,7 +15,7 @@ permissions:
   pull-requests: write
 jobs:
   bump:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-bump.yml@v0.1.247
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-bump.yml@05c65daed298d420977fcf84c71aa38f62967e8a
     with:
       candidate_sha: ${{ inputs.candidate_sha }}
     secrets:
