@@ -36,12 +36,12 @@ const KEYS = ["duration", "cost", "tests", "workflow"];
 const MODEL_LABELS = [
   ["opus 4.7 1m med", "opus-4.7·1m·med"],
   ["opus 4.7 200k med", "opus-4.7·200k·med"],
-  ["sonnet 46 1m med", "sonnet-46·1m·med"],
-  ["opus 46 200k", "opus-46·200k"],
+  ["sonnet 4.6 1m med", "sonnet-4.6·1m·med"],
+  ["opus 4.6 200k", "opus-4.6·200k"],
   ["opus 4.7 1m hi", "opus-4.7·1m·hi"],
-  ["sonnet 46 200k", "sonnet-46·200k"],
+  ["sonnet 4.6 200k", "sonnet-4.6·200k"],
   ["opus 4.7 1m xhi", "opus-4.7·1m·xhi"],
-  ["haiku 45 200k", "haiku-45·200k"],
+  ["haiku 4.5 200k", "haiku-4.5·200k"],
 ];
 
 async function checkModels(page, compact, stage) {
