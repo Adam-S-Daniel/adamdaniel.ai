@@ -110,12 +110,12 @@ No caller-level path filter. The reusable screenshots every page on the PR and o
 
 ### Real-prod loops: `cms-publish-loop-host.yml`, `cms-publish-loop-prod.yml`, `cms-media-roundtrip.yml`
 
-These callers drive Decap end to end against production; the specs, helpers, recursion gate and the shared `prod-mutating-loop` concurrency lane are owned by cms-platform (its `docs/CI-INVARIANTS.md`, "E2E workflow matrix (ported)", and the `ci-watcher-loops` and `cms-stuck-pr-triage` skills). What is site-specific:
+These callers drive Decap end to end against production; the specs, helpers, recursion gate and the shared `prod-mutating-loop` concurrency lane are owned by cms-platform (its `docs/CI-INVARIANTS.md`, "E2E workflow matrix (ported)", its `docs/STUCK-PR-TRIAGE.md`, and the `ci-watcher-loops` skill). What is site-specific:
 
 - **Gating.** `cms-publish-loop-prod.yml` runs on `push` to `main` with the paths above and on dispatch, and only when the repo variable `PROD_PLAYGROUND_MODE` equals `'true'` (Settings → Variables and secrets → Actions → Variables); setting it to anything else stops every run from mutating prod without a code change. It is not a PR context, so it is not a required check.
 - **Keep the push path sets disjoint.** All real-prod loops serialize through one `prod-mutating-loop` concurrency group with `cancel-in-progress: false`, which holds an in-flight job but drops a co-arriving sibling. When two loops fire from one push to `main` the later one is silently evicted, which is why the host caller's `paths:` lists only its own canary surfaces and the media loop's lists only its own file. When editing any loop's `paths:`, keep the sets disjoint or the eviction returns.
 - **Resting state.** The prod-mutate and media loops create and delete an ephemeral per-run post (`_posts/2099-12-31-e2e-{prod-mutate,media-roundtrip}-<runId>.md`), so a crashed run leaves at most one inert orphan that the daily `sweep-stale-cms-prs.yml` reaps.
-- **A "stuck" loop** is almost always an older BLOCKED `cms/*` PR, not the workflow: `gh pr list --state open --search "head:cms"`, close the stale ones, then re-run. The full procedure is the **cms-stuck-pr-triage** skill.
+- **A "stuck" loop** is almost always an older BLOCKED `cms/*` PR, not the workflow: `gh pr list --state open --search "head:cms"`, close the stale ones, then re-run. The full procedure is cms-platform's [`docs/STUCK-PR-TRIAGE.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/STUCK-PR-TRIAGE.md).
 
 ### `sweep-stale-cms-prs.yml`, `auto-resolve-newline-conflict.yml`
 
@@ -154,7 +154,7 @@ The live `main` ruleset is the `consumer-main` entry in cms-platform's [`repo-se
 - A required check must always report; see the path-filtering rule above.
 - `prod-mutate`, `host-loop` and `deploy-preview` are not required: the first two run post-merge and `deploy-preview` is path-filtered. `platform-pin-consistency` is not required either.
 - `cms-feature-branches` (`.github/rulesets/cms-feature-branches.json`) requires `editorial / validate-content` on PRs into `cms/**`, `claude/**`, `feat/**`, `fix/**`, `chore/**`, `test/**`, `ci/**` and `docs/**`; without it GitHub's `mergeable_state` goes `unstable` as soon as the auto-merge job's own pending state is queued (issue #79).
-- A stuck or cancelled required check is diagnosed by the **red-ci-adamdaniel-ai** and **cms-stuck-pr-triage** skills.
+- A stuck or cancelled required check is diagnosed by the **red-ci-adamdaniel-ai** skill and cms-platform's [`docs/STUCK-PR-TRIAGE.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/STUCK-PR-TRIAGE.md).
 
 ### Admin review dashboard
 
