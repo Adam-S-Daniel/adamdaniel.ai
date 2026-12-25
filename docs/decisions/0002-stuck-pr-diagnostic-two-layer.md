@@ -4,7 +4,7 @@
 **Date:** 2026-05-14
 **Tags:** ci, diagnostics, publish-loop, e2e
 
-> **Superseded note:** the preview loops this ADR names (`cms-publish-loop-preview.yml` and its siblings) were deleted in cms-platform v0.1.241, and their callers here with them. The text below is the record as written.
+> **Superseded note:** the preview loops this ADR names (`cms-publish-loop-preview.yml` and its siblings) were deleted in cms-platform v0.1.241, and their callers here with them. The `cms-stuck-pr-triage` skill it names was removed in December 2026; its procedure is now cms-platform's [`docs/STUCK-PR-TRIAGE.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/STUCK-PR-TRIAGE.md). The text below is the record as written.
 
 ## Context
 

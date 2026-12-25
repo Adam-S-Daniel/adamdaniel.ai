@@ -43,7 +43,7 @@ Two things to know when touching this:
 still resolve — a skill being delivered rather than vendored does not move it —
 but nothing in the repo shows you *which* bundle any given one comes from, so:
 the CMS/site-machinery skills (`browser-testing`, `admin-config-render`,
-`ci-watcher-loops`, `cms-stuck-pr-triage`, `editorial-label-audit`,
+`ci-watcher-loops`, `editorial-label-audit`,
 `post-failure-comment`, `platform-release-and-bump`, `code-quality`,
 `preview-environments`, `aws-bootstrap`)
 are the `cms-platform` bundle; the general-purpose ones (`finding-unknowns`,
