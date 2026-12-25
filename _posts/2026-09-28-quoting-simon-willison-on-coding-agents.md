@@ -11,4 +11,4 @@ test_fixture: false
 >
 > We can do amazing things with them, but unlocking their full potential requires extraordinary discipline and knowledge.
 
-\- [Simon Willison](https://simonwillison.net/2026/Sep/24/harder/)
+From [Note on 24th September 2026](https://simonwillison.net/2026/Sep/24/harder/) by Simon Willison, Sep 24, 2026
