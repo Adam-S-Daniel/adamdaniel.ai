@@ -31,9 +31,9 @@ permissions:
   issues: write
 jobs:
   publish:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@v0.1.248
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@8784c79d872dbde6e69d0072b8782e87b8557056
     with:
-      platform_ref: v0.1.248
+      platform_ref: 8784c79d872dbde6e69d0072b8782e87b8557056
       only: ${{ inputs.only }}
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
