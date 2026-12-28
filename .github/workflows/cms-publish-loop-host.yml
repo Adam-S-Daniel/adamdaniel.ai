@@ -28,7 +28,7 @@ on:
     # concurrency lane and the host job EVICTED the prod-loop job
     # (cancel-in-progress:false holds the in-flight holder but drops a
     # co-arriving sibling). Prod owns the infra-change canary on push; host
-    # still covers them via its daily 12:00 UTC cron. Zero path overlap = no
+    # still covers them via its weekly cron (.github/scheduler.yml). Zero path overlap = no
     # eviction.
     # _layouts/canary.html and _layouts/default.html were dropped: `_layouts/`
     # isn't tracked in this repo at all (gem-/platform-delivered), so neither

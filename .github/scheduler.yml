@@ -18,8 +18,9 @@ canary-prod.yml:
   # 10:00 UTC daily — tune per site. Keep clear of any prod-mutating
   # loop crons so the probes don't share prod state: the daily schedule
   # map is 04 sweep, 06 Mon dev-hooks/skills, 07 Mon platform-bump,
-  # 07 Sun secrets, 10 THIS canary, 11 cleanup, 12 host-loop (prod-mutating),
-  # 13 label-audit, 14 publish-scheduled, 15 media-roundtrip (prod-mutating).
+  # 07 Sun secrets, 10 THIS canary, 11 cleanup, 12 Tue host-loop (prod-mutating),
+  # 13 label-audit, 14 publish-scheduled, 15 Thu media-roundtrip (prod-mutating),
+  # 05 Wed scheduled-publish loop (prod-mutating).
   # This was previously 0 12 * * * — an exact collision with
   # cms-publish-loop-host.yml's prod-mutating cron; 10:00 UTC is free.
   schedules:
@@ -39,24 +40,26 @@ cms-automerge-nudge.yml:
     - cron: "*/5 * * * *"
 
 cms-media-roundtrip.yml:
+  # Thursdays 15:00 UTC. Weekly, like the other two prod-mutating loops.
   schedules:
-    - cron: "0 15 * * *"
+    - cron: "0 15 * * 4"
 
 cms-publish-loop-host.yml:
-  # 12:00 UTC daily. All real-prod loops serialize through the shared
+  # Tuesdays 12:00 UTC. Weekly: a platform bump that touches the publish path
+  # runs this loop at once. All real-prod loops serialize through the shared
   # `prod-mutating-loop` concurrency group declared on each loop's
   # heavy job, so mutual exclusion is structural, not time-based.
   schedules:
-    - cron: "0 12 * * *"
+    - cron: "0 12 * * 2"
 
 cms-scheduled-publish-loop.yml:
-  # 05:00 UTC daily — a free slot in the consumer's daily cron map
+  # Wednesdays 05:00 UTC — a free slot in the consumer's cron map
   # (04 sweep, 07 platform-bump, 08 rearm/health, 11 cleanup,
   # 12 canary + host loop, 13 label audit, 14 scheduled posts,
   # 15 media loop), well clear of the other prod-mutating loop crons
   # so the shared lane rarely queues. Tune per site.
   schedules:
-    - cron: "0 5 * * *"
+    - cron: "0 5 * * 3"
 
 cross-post.yml:
   # Weekly (Mondays): the scheduled run ONLY checks the LinkedIn token's age
