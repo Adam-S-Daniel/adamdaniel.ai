@@ -210,7 +210,7 @@ Real-user monitoring is via Amazon CloudWatch RUM, deployed as a sibling CloudFo
 
 ## Workflow path-filtering rule
 
-Every workflow that triggers on `pull_request` or `push` must filter on its salient paths, or use the always-run + early-skip pattern if it's a required check — get this wrong and you either burn runner minutes on no-ops or create a missing-check trap that blocks every merge. → read `docs/WORKFLOWS.md` before adding a workflow trigger or changing a `paths:`/`paths-ignore:` list; see also the **workflow-path-audit** skill.
+Every workflow that triggers on `pull_request` or `push` must filter on its salient paths, or use the always-run + early-skip pattern if it's a required check — get this wrong and you either burn runner minutes on no-ops or create a missing-check trap that blocks every merge. → read `docs/WORKFLOWS.md` before adding a workflow trigger or changing a `paths:`/`paths-ignore:` list.
 
 ## CI / GitHub Actions
 
@@ -270,5 +270,4 @@ hook is a deliberate no-op.
   a `/tools/` page — see `docs/CMS-ADMIN.md`, "Tools section"). Nothing syncs it.
 
 → read `docs/SKILLS.md` before adding a skill pointer or regenerating the lock;
-it maps every "see also the **X** skill" pointer here to the bundle that ships it
-(including `workflow-path-audit`, which ships in the `adam-coding-anywhere` bundle).
+it maps every "see also the **X** skill" pointer here to the bundle that ships it.
