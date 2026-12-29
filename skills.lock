@@ -8,7 +8,7 @@
   "sources": [
     {
       "registry": "Adam-S-Daniel/cms-platform",
-      "ref": "fe8a5142e6539992e78a13f05e3fb974bfef40d4",
+      "ref": "8784c79d872dbde6e69d0072b8782e87b8557056",
       "bundles": [
         "cms-platform"
       ],
@@ -33,9 +33,8 @@
     "cms-platform/aws-bootstrap": "sha256:3933a7abb73e99d91868cb2ec8b875955bc8f54a443133bade368f13e91633a9",
     "cms-platform/browser-testing": "sha256:b1fdedc4b0867e0e90ad55812cd438bc9601485e279aaf4e103364822857a44e",
     "cms-platform/ci-watcher-loops": "sha256:e322e088522ea38369eaaa4cd63bb8a63e1a66a7954a4c62e0a1b8406cb8cc7e",
-    "cms-platform/cms-stuck-pr-triage": "sha256:ee800069903079c5e872761e632a7591c53e32bbbcc8024056cfae771b503f95",
     "cms-platform/code-quality": "sha256:c7b7d7fce2ec84b9f762670ddfd8161f14168337fb2a02f9c7b382b942782573",
-    "cms-platform/editorial-label-audit": "sha256:b97df47d7399768926ce418fbc75803c2dd9fabfd6e8b4931d73e8c0b6a643d2",
+    "cms-platform/editorial-label-audit": "sha256:7de64c84a96b9d8f2938ed76faf67a526be0c313863fa5a1317a60c16803cbf2",
     "cms-platform/platform-release-and-bump": "sha256:2b1df1f54061f96ed83469c5fb2f24ca39541661f763ef98beb467bf8a9fbbd2",
     "cms-platform/post-failure-comment": "sha256:9e1632ac5a180df0d3f56a1d3dd6ee56af090c4cbfc98f77d9e841144b37eb65",
     "cms-platform/preview-environments": "sha256:91521ccd8308140b818a726c4a9cd8070cf14b8b4061bd99badf6e8ec3a3003d"
