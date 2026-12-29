@@ -1,6 +1,6 @@
 {
   "registry": "Adam-S-Daniel/adam-agentskills",
-  "ref": "1541931c86b9b405d4c07fc6917c2d67b769822b",
+  "ref": "b7df937f286bbf8b2954fb57b75c2441231515d6",
   "bundles": [
     "adam-anything-anywhere",
     "adam-coding-anywhere"
@@ -24,6 +24,7 @@
     "adam-coding-anywhere/disarm-inherited-reach": "sha256:eef13eb82d91b145c6c9ff425251352ea43860f4adf92bcf8e70021430ea96d7",
     "adam-coding-anywhere/fan-out-triage": "sha256:fa2be3d544133f9ddbb4f801807365fed66dbf9885650985c5b2e8337cf19af7",
     "adam-coding-anywhere/github-actions-repo-settings": "sha256:b8d280f4811efcb5a95536272263a635299f8665e86ca9295eb94f7a9b5e130a",
+    "adam-coding-anywhere/pinning-github-actions": "sha256:50cd3d44e91cb9e775b857ebaafe129b2c9f9db1d2274d1376343bbf39718cd9",
     "adam-coding-anywhere/red-ci-adamdaniel-ai": "sha256:5ec63e5f61b3df9b9acb12eeb20d864f63cc283b27635ac9978269f30817b04c",
     "adam-coding-anywhere/review-bash-ci-reliability": "sha256:d34afc7a2f8d3b7fd2cb8cef4ac9078614f5cb7237109afe7e0c45b55090c86a",
     "adam-coding-anywhere/skills-doctor": "sha256:3cf10a3f9ff64a5c5c88bbd69356e52a5c57736a7135d518cb4e00963718a6b9",
@@ -39,5 +40,5 @@
     "cms-platform/post-failure-comment": "sha256:8405b5d2108159313074c7d5cf0c4a7686e50506ab07bbaed79c067a6148374f",
     "cms-platform/preview-environments": "sha256:91521ccd8308140b818a726c4a9cd8070cf14b8b4061bd99badf6e8ec3a3003d"
   },
-  "generated_from": "1541931c86b9b405d4c07fc6917c2d67b769822b"
+  "generated_from": "b7df937f286bbf8b2954fb57b75c2441231515d6"
 }
