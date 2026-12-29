@@ -47,6 +47,6 @@ jobs:
   # prerelease-guard`). Renaming it silently orphans the ruleset entry, which
   # then hangs every PR waiting on a context nothing publishes.
   prerelease-guard:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-prerelease-guard.yml@v0.1.251
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-prerelease-guard.yml@34b63859534e539555caa4fd184023a369997c47
     with:
-      platform_ref: v0.1.251
+      platform_ref: 34b63859534e539555caa4fd184023a369997c47
