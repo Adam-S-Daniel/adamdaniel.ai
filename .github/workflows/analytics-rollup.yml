@@ -32,7 +32,7 @@ permissions:
 
 jobs:
   rollup:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/analytics-rollup.yml@v0.1.252
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/analytics-rollup.yml@eb295a16d73c4625b4693ff5df829cdc381bdf60
     with:
       date: ${{ inputs.date || '' }}
     secrets:
