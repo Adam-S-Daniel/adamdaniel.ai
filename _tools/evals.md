@@ -3,9 +3,9 @@ published: true
 title: ACSI Explorer
 slug: evals
 description: "The window into ACSI, my automatic continuous self-improvement system:
-  hard checks, skills, and rules for my AI coding agents, with
-  lessons harvested from real work, codified by the agents themselves, then
-  measured, improved, and kept or cut."
+  hard checks, skills, and rules for my AI coding agents, drawn from lessons in
+  real work, codified by the agents themselves, then measured, improved, and
+  kept or removed."
 featured: true
 embed_src: /assets/tools/skills-evals/
 source_url: https://github.com/Adam-S-Daniel/skills-evals
