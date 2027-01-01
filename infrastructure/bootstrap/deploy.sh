@@ -154,7 +154,7 @@ export ADMIN_DOMAIN="${ADMIN_DOMAIN-admin.${APEX_DOMAIN}}"
 export PUBLIC_CSP_CONNECT_SRC="${PUBLIC_CSP_CONNECT_SRC-https://dataplane.rum.us-east-1.amazonaws.com https://cognito-identity.us-east-1.amazonaws.com}"
 # The policy for /assets/tools/* (the embedded tool apps), measured by loading
 # both apps under it: the memory map loads a diagram library from cdnjs; the
-# evals explorer loads Google Fonts and reads its results from GitHub.
+# ACSI Explorer loads Google Fonts and reads its results from GitHub.
 export TOOL_APPS_CSP="${TOOL_APPS_CSP-default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'}"
 # HOSTED_ZONE_ID passes through if the caller exported it; otherwise the
 # platform script auto-detects it from Route53 (same as the old behavior).
